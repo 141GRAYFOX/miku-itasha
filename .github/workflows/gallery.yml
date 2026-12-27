@@ -3,19 +3,23 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      sync:
-        type: boolean
-        default: true
   schedule:
     - cron: '23 */12 * * *'
 permissions:
   contents: read
   pages: write
   id-token: write
-concurrency: pages
 jobs:
   publish:
+    # Enforce the owner identity before allocating a runner or Pages credentials.
+    # GitHub keeps the original actor on reruns, so check triggering_actor too.
+    if: >-
+      github.repository == '141GRAYFOX/miku-itasha' &&
+      github.ref == 'refs/heads/main' &&
+      github.repository_owner_id == '154001776' &&
+      github.actor_id == '154001776' &&
+      github.triggering_actor == '141GRAYFOX'
+    concurrency: pages
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment:
@@ -23,12 +27,14 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
-        if: github.event_name == 'schedule' || inputs.sync
+        if: github.event_name != 'push'
         with:
           python-version: '3.12'
       - name: Read public directory
-        if: github.event_name == 'schedule' || inputs.sync
+        if: github.event_name != 'push'
         run: |
           pip install playwright pillow
           python -m playwright install --with-deps chromium
