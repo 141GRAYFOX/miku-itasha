@@ -123,8 +123,7 @@ function start(){
 }
 $('#exportGrid').onclick=()=>{
  cancelAnimationFrame(frame);render()
- const ids=new Set(lastIds.split(','))
- records=cars.map((c,i)=>({c,i})).filter(({c})=>ids.has(c[5]))
+ records=lastIds?lastIds.split(',').map(id=>({c:byId(id),i:numbers.get(id)-1})):[]
  if(records.length)start()
 }
 $('#quitPoster').onclick=()=>modal.close()

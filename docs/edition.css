@@ -206,3 +206,18 @@ article:focus-within{outline:2px solid #009d84}
 #activeFields button{overflow-wrap:anywhere;text-align:left;color:#056254;background:#d0f7ed}
 @media(max-width:1350px){.fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.switches>div{gap:6px}.switches button{font-size:13px;padding:8px 9px}#fieldPanel{padding:14px}.fields input{padding:9px 7px}.advanced{margin-top:0}}
+.sortBy{display:flex;align-items:center;margin-right:auto;background:white;border:1px solid #d9e8e5;border-radius:10px;color:#086757}
+.sortBy label{display:flex;align-items:center;padding-left:10px;gap:4px}
+.sortBy select{appearance:auto;position:static;width:auto;max-width:136px;height:38px;border:0;background:white;color:#153c3b;font:650 14px var(--sans);padding:0 4px!important;border-radius:6px}
+#sortDir{color:#006758;background:#e0f7f0;font-size:14px;padding:7px 10px;margin:3px 3px 3px 8px;font-weight:700;white-space:nowrap}
+#sortDir:hover{background:#bdf4e6}
+#sortHint:not(:empty){font-size:13px;color:#476761;margin:9px 0 0}
+@media(max-width:840px){.resultBar .tools #stamp{display:none}}
+@media(max-width:670px){
+ .resultBar .tools{width:100%;justify-content:flex-end}
+ .sortBy{margin:0 0 0 auto}
+ .sortBy label{padding-left:3px}
+ .sortBy svg{display:none}
+ .sortBy select{font-size:13px}
+ #sortDir{margin-left:3px;padding:7px;font-size:13px}
+}

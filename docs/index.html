@@ -1,8 +1,8 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>葱痛研 · 痛车图鉴</title>
 <link rel=preload as=font href="manrope.woff2" type="font/woff2" crossorigin>
-<link rel=stylesheet href="layout.css?v=1.9.0">
-<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><a class="version" href="sync.html" title="同步管理 · 仅站长可执行" aria-label="v1.9.0 同步管理">v1.9.0</a></b><div class="tabs"><a href="index.html" aria-current="page">痛车图鉴</a><a href="stats.html">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
-<link rel=stylesheet href="edition.css?v=1.9.0"><script src="region.js"></script>
+<link rel=stylesheet href="layout.css?v=1.10.0">
+<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><a class="version" href="sync.html" title="同步管理 · 仅站长可执行" aria-label="v1.10.0 同步管理">v1.10.0</a></b><div class="tabs"><a href="index.html" aria-current="page">痛车图鉴</a><a href="stats.html">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
+<link rel=stylesheet href="edition.css?v=1.10.0"><script src="region.js"></script>
 <main><form role="search">
 <label><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input id=q aria-label="搜索昵称、车型、地区或主题" placeholder="搜索昵称、车型、地区或主题" type=search autocomplete=off><kbd aria-hidden="true">/</kbd></label>
 <button type=button class=pick id=area aria-expanded=false aria-controls=picker aria-haspopup=listbox><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>全部地区</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -35,7 +35,21 @@
 <div id=picker hidden>
 <div class=lookup><input type=search id=find autocomplete=off role=combobox aria-autocomplete=list aria-expanded=true aria-controls=choices><button id=clear>清除</button></div>
 <div id=summary aria-live=polite></div><div id=choices role=listbox></div>
-</div><div class="line resultBar"><b id=count aria-live=polite></b><div class="tools"><span id=stamp></span><button id=savedOnly aria-pressed=false></button><button id=exportGrid aria-haspopup=dialog><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>导出拼图</button></div></div><section></section></main><dialog id=poster aria-labelledby=posterTitle>
+</div><div class="line resultBar"><b id=count aria-live=polite></b><div class="sortBy">
+<label><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h13M3 18h8"/></svg>
+<select id="sortKey" aria-label="排序规则">
+<option value="number">图鉴编号</option>
+<option value="name">车友昵称</option>
+<option value="model">品牌车型</option>
+<option value="area">活动地区</option>
+<option value="theme">痛车主题</option>
+<option value="year">主题年份</option>
+<option value="photos">照片数量</option>
+<option value="areaCount">地区收录量</option>
+<option value="themeCount">主题收录量</option>
+</select></label>
+<button id="sortDir" type="button"></button></div>
+<div class="tools"><span id=stamp></span><button id=savedOnly aria-pressed=false></button><button id=exportGrid aria-haspopup=dialog><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>导出拼图</button></div></div><div id="sortHint"></div><section></section></main><dialog id=poster aria-labelledby=posterTitle>
 <div class=detailTop><h2 id=posterTitle>导出搜索结果</h2><button id=quitPoster aria-label="关闭拼图">✕</button></div>
 <div class=sheet>
 <div class=preview><img id=proof hidden alt="拼图预览，可长按保存"><span id=working></span></div>
@@ -48,7 +62,7 @@
 <div class=pager><button id=backPage aria-label="上一页">←</button><span id=pageNo></span><button id=forwardPage aria-label="下一页">→</button></div>
 <button id=onePage>下载当前页 JPG</button><button id=allPages>全部下载 ZIP</button>
 <div id=exportStatus role=status></div>
-<p>每条记录使用首张照片，按图鉴顺序排列，每页最多 4 行。手机可长按预览图保存。</p>
+<p>每条记录使用首张照片，按当前排序排列，每页最多 4 行。手机可长按预览图保存。</p>
 </div></div></dialog>
 <dialog id=profile>
 <div class=detailTop><small id=serial></small><button id=closeCar aria-label="关闭详情">✕</button></div>
@@ -62,7 +76,7 @@
 </dialog>
 <dialog id=zoom><div id=pan><img alt="" id=full></div><div class=zoomTools><button id=minus aria-label="缩小">−</button><button id=scale>100%</button><button id=plus aria-label="放大">＋</button><button id=exitZoom>关闭</button></div></dialog>
 
-<script src="data.js?v=1.9.0"></script><script>
+<script src="data.js?v=1.10.0"></script><script>
 const $=s=>document.querySelector(s),grid=$('section'),d=$('#profile'),a=$('#area'),t=$('#theme'),q=$('#q')
 function node(tag,txt){let n=document.createElement(tag);n.textContent=txt;return n}
 const panel=$('#picker'),find=$('#find'),choices=$('#choices')
@@ -180,6 +194,11 @@ function readFields(){
 
 function syncQuery(){
  const url=new URL(location.href)
+ if(sortKey.value==='number'&&direction==='asc'){
+  url.searchParams.delete('sort');url.searchParams.delete('dir')
+ }else{
+  url.searchParams.set('sort',sortKey.value);url.searchParams.set('dir',direction)
+ }
  for(const [key,val] of [...fieldInputs.map(el=>[el.name,el.value.trim()]),...groups.map(g=>[g.dataset.key,g.dataset.value])]){
   if(val)url.searchParams.set(key,val)
   else url.searchParams.delete(key)
@@ -266,6 +285,50 @@ document.addEventListener('keydown',e=>{
 const cards=new Map()
 const normalizeText=v=>v.toLowerCase().replace(/\s+/g,' ')
 const searchText=cars.map(c=>normalizeText(c.slice(0,4).join(' ')))
+const sortKey=$('#sortKey'),sortDir=$('#sortDir')
+const byId=id=>cars[numbers.get(id)-1]
+const collator=new Intl.Collator('zh-CN-u-co-pinyin',{numeric:true,sensitivity:'base'})
+const sortColumns={name:0,model:2,area:1,theme:3,areaCount:1,themeCount:3}
+const defaultDir=key=>['year','photos','areaCount','themeCount'].includes(key)?'desc':'asc'
+if([...sortKey.options].some(opt=>opt.value===params.get('sort')))sortKey.value=params.get('sort')
+let direction=['asc','desc'].includes(params.get('dir'))?params.get('dir'):defaultDir(sortKey.value)
+sortKey.onchange=()=>{direction=defaultDir(sortKey.value);render()}
+sortDir.onclick=()=>{direction=direction==='asc'?'desc':'asc';render()}
+function orderResults(ids){
+ const key=sortKey.value,ascending=direction==='asc'
+ sortDir.textContent=ascending?'↑ 升序':'↓ 降序'
+ sortDir.title=ascending?'切换为降序':'切换为升序'
+ sortDir.setAttribute('aria-label',sortDir.textContent+'，'+sortDir.title)
+ const hint=$('#sortHint')
+ hint.textContent=key==='year'?'按主题中出现的最大四位年份排序，无年份的排在最后。':
+  key.endsWith('Count')?'按当前结果中相同'+(key==='areaCount'?'地区':'主题')+'的记录数排序，未标注的排在最后。':
+  ['name','model','area','theme'].includes(key)?'中文按拼音排序，数字按大小排序，未标注的排在最后。':''
+ if(key==='number'){if(!ascending)ids.reverse();return}
+ const column=sortColumns[key],counts=new Map(),values=new Map()
+ if(key.endsWith('Count'))for(const id of ids){
+  const label=byId(id)[column]
+  counts.set(label,(counts.get(label)||0)+1)
+ }
+ for(const id of ids){
+  const c=byId(id)
+  let v=c[column]
+  if(key==='year'){
+   const years=c[3].match(/(?:19|20)\d{2}/g)
+   v=years?Math.max(...years):null
+  }else if(key==='photos')v=c[7].length
+  else if(!v||display(v)!==v)v=null
+  else if(key.endsWith('Count'))v=counts.get(v)
+  values.set(id,v)
+ }
+ ids.sort((left,right)=>{
+  const x=values.get(left),y=values.get(right)
+  if(x===null||y===null)return Number(x===null)-Number(y===null)
+  const diff=typeof x==='number'?x-y:collator.compare(x,y)
+  if(diff)return ascending?diff:-diff
+  return key.endsWith('Count')?collator.compare(byId(left)[column],byId(right)[column]):0
+ })
+}
+
 let lastIds=''
 function render(){
  readFields();refreshShelf();syncQuery();chip.hidden=!exact;chip.textContent='车型 · '+exact+'　×'
@@ -277,6 +340,7 @@ if(exact&&model!==exact||a.value&&a.value!==city||t.value&&t.value!==theme||!wor
 results.push(id)
 if(cards.has(id))return
 cards.set(id,makeCard(cars[i],i))})
+orderResults(results)
 const n=results.length,ids=results.join(',')
 if(ids!==lastIds){
  const keep=new Set(results)
@@ -377,8 +441,8 @@ $('form').onsubmit=e=>{
  cancelAnimationFrame(frame)
  render()
 }
-$('form').onreset=()=>{closePicker();clearIndependent();only=false;province='';exact=a.value=t.value='';a.querySelector('span').textContent='全部地区';t.querySelector('span').textContent='全部主题';setTimeout(render)};d.onclose=()=>history.replaceState(null,'',location.href.split('#')[0]);onhashchange=detail;render();detail()
-</script><script src="fflate.js"></script><script src="poster.js?v=1.9.0"></script><button id="toTop" title="回到顶部" aria-label="回到顶部" hidden>
+$('form').onreset=()=>{closePicker();clearIndependent();sortKey.value='number';direction='asc';only=false;province='';exact=a.value=t.value='';a.querySelector('span').textContent='全部地区';t.querySelector('span').textContent='全部主题';setTimeout(render)};d.onclose=()=>history.replaceState(null,'',location.href.split('#')[0]);onhashchange=detail;render();detail()
+</script><script src="fflate.js"></script><script src="poster.js?v=1.10.0"></script><button id="toTop" title="回到顶部" aria-label="回到顶部" hidden>
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M6 14l6-6 6 6M12 8v13"/></svg>
 </button>
 <script>
