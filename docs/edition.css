@@ -221,3 +221,11 @@ article:focus-within{outline:2px solid #009d84}
  .sortBy select{font-size:13px}
  #sortDir{margin-left:3px;padding:7px;font-size:13px}
 }
+.groupControls,.groupControls>div{display:flex;align-items:center;gap:12px}
+.groupControls{flex-wrap:wrap;margin:18px 0 0;color:#496560;font-size:14px}
+.groupControls>div{background:white;border-radius:12px;gap:4px;padding:4px}
+.groupControls button{color:#385e59;padding:9px 16px;font-weight:700}
+.groupControls [aria-pressed=true]{background:#123438;color:#71fddd}
+.row .aliasBadge{display:inline-block;font-size:11px;letter-spacing:0;margin-left:8px;padding:1px 6px;border-radius:5px;background:#e5f3ef;color:#24635b;vertical-align:middle}
+#groupFilter{background:#cdf6eb;color:#11584b;margin:0 8px 12px 0;overflow-wrap:anywhere}
+@media(max-width:540px){.groupControls{gap:6px}.groupControls span{font-size:13px}.row .aliasBadge{font-size:10px;margin-left:4px}}

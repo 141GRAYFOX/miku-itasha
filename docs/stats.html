@@ -1,7 +1,7 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>葱痛研 · 汇总统计</title>
 <link rel=preload as=font href="manrope.woff2" type="font/woff2" crossorigin>
-<link rel=stylesheet href="layout.css?v=1.11.0">
-<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><a class="version" href="sync.html" title="同步管理 · 仅站长可执行" aria-label="v1.11.0 同步管理">v1.11.0</a></b><div class="tabs"><a href="index.html">痛车图鉴</a><a href="stats.html" aria-current="page">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA STATISTICS　/　HATSUNE MIKU</small><h1>汇总统计 <strong>STATS</strong></h1><span id=when></span>　 /　 点击图表查看对应车辆</div></header>
+<link rel=stylesheet href="layout.css?v=1.12.0">
+<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><a class="version" href="sync.html" title="同步管理 · 仅站长可执行" aria-label="v1.12.0 同步管理">v1.12.0</a></b><div class="tabs"><a href="index.html">痛车图鉴</a><a href="stats.html" aria-current="page">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA STATISTICS　/　HATSUNE MIKU</small><h1>汇总统计 <strong>STATS</strong></h1><span id=when></span>　 /　 点击图表查看对应车辆</div></header>
 <style>
 header>div{padding:26px 0}
 header>div:after{content:'02';font-size:210px}
@@ -41,8 +41,9 @@ footer a{color:#007567}
 @media(max-width:960px){.charts{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}.rank:last-child{grid-column:1/-1}}
 @media(max-width:650px){.charts{grid-template-columns:1fr}.metrics,.charts{gap:10px;margin:12px 0}header>div:after{font-size:145px}header>div{font-size:12px}h2{font-size:18px}.plot{gap:3px}}
 </style>
-<link rel=stylesheet href="edition.css?v=1.11.0"><script src="region.js"></script>
+<link rel=stylesheet href="edition.css?v=1.12.0"><script src="region.js"></script>
 <main>
+<div class=groupControls><div role=group aria-label="统计方式"><button id=mergeRanks>归并统计</button><button id=rawRanks>原文统计</button></div><span id=modeNote></span></div>
 <div class=metrics></div>
 <div class=atlas>
 <div class=geo>
@@ -61,16 +62,24 @@ footer a{color:#007567}
 
 <div class=charts></div>
 <div class=years><h2>赛车未来 · 各版本收录量 <small>RACING MIKU</small></h2><div class=plot></div></div>
-<footer>按名录中的车型记录计数，同一车友的多辆车分别计入。地区、主题和车型按原文分组，复合条目不拆分，未填写的车型和主题不参与排行。赛车未来按主题版本年份统计，仅计入名称完全匹配的记录，年份不代表收录时间。<br><a href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ">查看腾讯文档原册 ↗</a></footer>
+<footer>按名录中的车型记录计数，同一车友的多辆车分别计入。归并统计合并已知别名、大小写和空格差异。不同年份、不同车型版本及复合主题分别统计。地图始终按首个活动地区统计。未标注的车型和主题不参与排行，百分比以全部记录为分母。赛车未来年份图只计单一年份主题，年份不代表收录时间。<br><a href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ">查看腾讯文档原册 ↗</a></footer>
 </main>
-<script src="data.js?v=1.11.0"></script>
+<script src="data.js?v=1.12.0"></script><script src="groups.js?v=1.12.0"></script>
 <script>
 const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n}
-const fields=['','area','model','theme']
+function renderRanks(merged){
+for(const sel of ['.metrics','.charts','.plot'])document.querySelector(sel).replaceChildren()
+const variants=[null,new Map(),new Map(),new Map()]
+document.querySelector('#mergeRanks').setAttribute('aria-pressed',merged)
+document.querySelector('#rawRanks').setAttribute('aria-pressed',!merged)
+document.querySelector('#modeNote').textContent=merged?'已合并常见别名，点击排行查看各条原始记录。':'按原册写法分别计数。'
+const fields=rankFields
 function counts(i){
  const m=new Map()
  for(const c of cars){
-  const v=c[i]
+  const v=merged?rankLabel(i,c[i]):c[i]
+  if(!variants[i].has(v))variants[i].set(v,new Set())
+  variants[i].get(v).add(c[i])
   if(v&&!/^[-−—–]+$/.test(v))m.set(v,(m.get(v)||0)+1)
  }
  return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh'))
@@ -81,8 +90,9 @@ for(const [label,n] of [['收录记录',cars.length],['活动地区',sets[1].len
  const box=el('div',label);box.append(el('b',n));document.querySelector('.metrics').append(box)
 }
 function link(i,v,n){
- const a=el('a');a.href='index.html?'+fields[i]+'='+encodeURIComponent(v)
- a.title=v+' · '+n+' 条';a.setAttribute('aria-label',a.title);return a
+ const a=el('a');a.href='index.html?'+(merged?'group='+fields[i]+'&label=':fields[i]+'=')+encodeURIComponent(v)
+ const names=[...variants[i].get(v)]
+ a.title=v+' · '+n+' 条'+(names.length>1?'（'+names.join('、')+'）':'');a.setAttribute('aria-label',a.title);return a
 }
 for(const [i,label] of [[1,'活动地区'],[3,'主题排行'],[2,'热门车型']]){
  const data=sets[i],box=el('div','','rank'),h=el('h2',label),list=el('div','','rows'),btn=el('button'),badge=el('small')
@@ -93,7 +103,10 @@ for(const [i,label] of [[1,'活动地区'],[3,'主题排行'],[2,'热门车型']
   data.slice(0,all?data.length:10).forEach(([v,n],idx)=>{
    const a=link(i,v,n),track=el('div','','track'),bar=el('div')
    a.className='row';bar.style.width=(100*n/data[0][1])+'%';track.append(bar)
-   a.append(el('i',String(idx+1).padStart(2,'0')),el('span',v),el('b',n),el('sup',(n/cars.length*100).toFixed(1)+'%'),track);list.append(a)
+   a.append(el('i',String(idx+1).padStart(2,'0')),el('span',v),el('b',n),el('sup',(n/cars.length*100).toFixed(1)+'%'),track)
+   const num=variants[i].get(v).size
+   if(num>1)a.querySelector('span').append(el('small',num+' 种写法','aliasBadge'))
+   list.append(a)
   })
   btn.textContent=all?'收起 ↑':'查看全部 '+data.length+' 项 ↓'
   btn.setAttribute('aria-expanded',all);btn.onclick=()=>draw(!all)
@@ -106,4 +119,14 @@ for(const [v,n] of years){
  const a=link(3,v,n),bar=el('div');bar.style.height=n/peak*140+'px'
  if(n===peak)a.className='peak';a.append(el('b',n),bar,el('span',v.slice(-4)));document.querySelector('.plot').append(a)
 }
-</script><script src=boundaries.js></script><script src="distribution.js?v=1.11.0"></script></html>
+}
+function setRankMode(merged){
+ const u=new URL(location.href)
+ if(merged)u.searchParams.delete('raw');else u.searchParams.set('raw','1')
+ history.replaceState(null,'',u.href)
+ renderRanks(merged)
+}
+document.querySelector('#mergeRanks').onclick=()=>setRankMode(true)
+document.querySelector('#rawRanks').onclick=()=>setRankMode(false)
+renderRanks(new URLSearchParams(location.search).get('raw')!=='1')
+</script><script src=boundaries.js></script><script src="distribution.js?v=1.12.0"></script></html>

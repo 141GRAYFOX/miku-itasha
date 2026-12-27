@@ -1,8 +1,8 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>葱痛研 · 痛车图鉴</title>
 <link rel=preload as=font href="manrope.woff2" type="font/woff2" crossorigin>
-<link rel=stylesheet href="layout.css?v=1.11.0">
-<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><a class="version" href="sync.html" title="同步管理 · 仅站长可执行" aria-label="v1.11.0 同步管理">v1.11.0</a></b><div class="tabs"><a href="index.html" aria-current="page">痛车图鉴</a><a href="stats.html">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
-<link rel=stylesheet href="edition.css?v=1.11.0"><script src="region.js"></script>
+<link rel=stylesheet href="layout.css?v=1.12.0">
+<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><a class="version" href="sync.html" title="同步管理 · 仅站长可执行" aria-label="v1.12.0 同步管理">v1.12.0</a></b><div class="tabs"><a href="index.html" aria-current="page">痛车图鉴</a><a href="stats.html">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
+<link rel=stylesheet href="edition.css?v=1.12.0"><script src="region.js"></script>
 <main><form role="search">
 <label><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input id=q aria-label="搜索昵称、车型、地区或主题" placeholder="搜索昵称、车型、地区或主题" type=search autocomplete=off><kbd aria-hidden="true">/</kbd></label>
 <button type=button class=pick id=area aria-expanded=false aria-controls=picker aria-haspopup=listbox><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>全部地区</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -31,7 +31,7 @@
 </div>
 <div id="activeFields"></div>
 </div>
-<button hidden id=province></button><button hidden id=modelFilter></button>
+<button hidden id=groupFilter></button><button hidden id=province></button><button hidden id=modelFilter></button>
 <div id=picker hidden>
 <div class=lookup><input type=search id=find autocomplete=off role=combobox aria-autocomplete=list aria-expanded=true aria-controls=choices><button id=clear>清除</button></div>
 <div id=summary aria-live=polite></div><div id=choices role=listbox></div>
@@ -76,16 +76,21 @@
 </dialog>
 <dialog id=zoom><div id=pan><img alt="" id=full></div><div class=zoomTools><button id=minus aria-label="缩小">−</button><button id=scale>100%</button><button id=plus aria-label="放大">＋</button><button id=exitZoom>关闭</button></div></dialog>
 
-<script src="data.js?v=1.11.0"></script><script>
+<script src="data.js?v=1.12.0"></script><script src="groups.js?v=1.12.0"></script><script>
 const $=s=>document.querySelector(s),grid=$('section'),d=$('#profile'),a=$('#area'),t=$('#theme'),q=$('#q')
 function node(tag,txt){let n=document.createElement(tag);n.textContent=txt;return n}
 const panel=$('#picker'),find=$('#find'),choices=$('#choices')
 const params=new URLSearchParams(location.search),chip=$('#modelFilter')
+let groupIndex=rankFields.indexOf(params.get('group')),groupLabel=params.get('label')||''
+if(groupIndex<1||!groupLabel){groupIndex=0;groupLabel=''}
+$('#groupFilter').onclick=()=>{groupIndex=0;groupLabel='';render()}
 let province=params.get('region')||'',only=false,favs=new Set(),persistent=true
 try{favs=new Set(JSON.parse(localStorage.getItem('itasha-favs')||'[]').filter(id=>cars.some(c=>c[5]===id)))}catch{persistent=false}
-const eligible=c=>fieldChecks.every(check=>check(c))&&(!province||region(c[1])===province)&&(!only||favs.has(c[5]))
+const eligible=c=>(!groupIndex||rankLabel(groupIndex,c[groupIndex])===groupLabel)&&fieldChecks.every(check=>check(c))&&(!province||region(c[1])===province)&&(!only||favs.has(c[5]))
 const heart='<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M12 21 3.5 12C-2 5 7 0 12 6c5-6 14-1 8.5 6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'
 function refreshShelf(){
+ $('#groupFilter').hidden=!groupIndex
+ $('#groupFilter').textContent=rankNames[groupIndex]+'归并 · '+groupLabel+'　×'
  const b=$('#savedOnly')
  b.innerHTML=heart+'我的收藏 '+favs.size
  b.setAttribute('aria-pressed',only)
@@ -203,7 +208,7 @@ function syncQuery(){
   if(val)url.searchParams.set(key,val)
   else url.searchParams.delete(key)
  }
- for(const [key,val] of [['area',a.value],['theme',t.value],['model',exact],['region',province]])val?url.searchParams.set(key,val):url.searchParams.delete(key)
+ for(const [key,val] of [['area',a.value],['theme',t.value],['model',exact],['region',province],['group',rankFields[groupIndex]],['label',groupLabel]])val?url.searchParams.set(key,val):url.searchParams.delete(key)
  if(url.href!==location.href)history.replaceState(null,'',url.href)
 }
 chip.onclick=()=>{exact='';render()}
@@ -458,8 +463,8 @@ $('form').onsubmit=e=>{
  cancelAnimationFrame(frame)
  render()
 }
-$('form').onreset=()=>{closePicker();clearIndependent();sortKey.value='number';direction='asc';only=false;province='';exact=a.value=t.value='';a.querySelector('span').textContent='全部地区';t.querySelector('span').textContent='全部主题';setTimeout(render)};d.onclose=()=>history.replaceState(null,'',location.href.split('#')[0]);onhashchange=detail;render();detail()
-</script><script src="fflate.js"></script><script src="poster.js?v=1.11.0"></script><button id="toTop" title="回到顶部" aria-label="回到顶部" hidden>
+$('form').onreset=()=>{closePicker();clearIndependent();sortKey.value='number';direction='asc';only=false;groupIndex=0;groupLabel='';province='';exact=a.value=t.value='';a.querySelector('span').textContent='全部地区';t.querySelector('span').textContent='全部主题';setTimeout(render)};d.onclose=()=>history.replaceState(null,'',location.href.split('#')[0]);onhashchange=detail;render();detail()
+</script><script src="fflate.js"></script><script src="poster.js?v=1.12.0"></script><button id="toTop" title="回到顶部" aria-label="回到顶部" hidden>
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M6 14l6-6 6 6M12 8v13"/></svg>
 </button>
 <script>
