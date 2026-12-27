@@ -1,14 +1,37 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>葱痛研 · 痛车图鉴</title>
 <link rel=preload as=font href="manrope.woff2" type="font/woff2" crossorigin>
-<link rel=stylesheet href="layout.css?v=1.7.1">
-<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><span class="version">v1.7.1</span></b><div class="tabs"><a href="index.html" aria-current="page">痛车图鉴</a><a href="stats.html">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
-<link rel=stylesheet href="edition.css?v=1.7.1"><script src="region.js"></script>
+<link rel=stylesheet href="layout.css?v=1.8.0">
+<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><span class="version">v1.8.0</span></b><div class="tabs"><a href="index.html" aria-current="page">痛车图鉴</a><a href="stats.html">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
+<link rel=stylesheet href="edition.css?v=1.8.0"><script src="region.js"></script>
 <main><form role="search">
 <label><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input id=q aria-label="搜索昵称、车型、地区或主题" placeholder="搜索昵称、车型、地区或主题" type=search autocomplete=off><kbd aria-hidden="true">/</kbd></label>
 <button type=button class=pick id=area aria-expanded=false aria-controls=picker aria-haspopup=listbox><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>全部地区</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
 <button type=button class=pick id=theme aria-expanded=false aria-controls=picker aria-haspopup=listbox><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg><span>全部主题</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
 <button type=reset aria-label="重置搜索和筛选" title="重置搜索和筛选"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span>重置</span></button>
-</form><button hidden id=province></button><button hidden id=modelFilter></button>
+</form><div class="advanced">
+<div class="advBar">
+<button id="expandFields" aria-expanded="false" aria-controls="fieldPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h6m4 0h8M3 17h9m4 0h5"/><circle cx="11" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg>更多筛选<span id="fieldCount"></span><i aria-hidden="true">⌄</i></button>
+<button id="clearFields" hidden>清除独立条件</button>
+</div>
+<div id="fieldPanel" hidden>
+<div class="fields">
+<label>车友昵称<input type="search" name="nick" placeholder="如 阿柠" autocomplete="off"></label>
+<label>品牌 / 车型<input type="search" name="car" placeholder="如 本田 飞度" autocomplete="off"></label>
+<label>活动地区<input type="search" name="place" placeholder="如 广东 中山" autocomplete="off"></label>
+<label>主题关键词<input type="search" name="design" placeholder="如 赛车未来 2025" autocomplete="off"></label>
+<label>图鉴编号<input type="search" name="number" placeholder="如 001 或 1" inputmode="numeric" autocomplete="off"></label>
+<label>备注关键词<input type="search" name="note" placeholder="如 已卖车" autocomplete="off"></label>
+</div>
+<div class="switches">
+<div role="group" aria-label="照片数量" data-key="photos"><b>照片</b><button value="one">单图</button><button value="many">多图</button><button value="none">无图</button></div>
+<div role="group" aria-label="备注情况" data-key="notes"><b>备注</b><button value="yes">有备注</button><button value="no">无备注</button></div>
+<div role="group" aria-label="未标注字段" data-key="missing"><b>未标注</b><button value="car">车型</button><button value="design">主题</button><button value="both">两者均未标注</button></div>
+</div>
+<p>同时满足所有已选条件。同一栏可用空格分隔关键词，编号精确匹配。再次点击选项可取消。</p>
+</div>
+<div id="activeFields"></div>
+</div>
+<button hidden id=province></button><button hidden id=modelFilter></button>
 <div id=picker hidden>
 <div class=lookup><input type=search id=find autocomplete=off role=combobox aria-autocomplete=list aria-expanded=true aria-controls=choices><button id=clear>清除</button></div>
 <div id=summary aria-live=polite></div><div id=choices role=listbox></div>
@@ -46,7 +69,7 @@ const panel=$('#picker'),find=$('#find'),choices=$('#choices')
 const params=new URLSearchParams(location.search),chip=$('#modelFilter')
 let province=params.get('region')||'',only=false,favs=new Set(),persistent=true
 try{favs=new Set(JSON.parse(localStorage.getItem('itasha-favs')||'[]').filter(id=>cars.some(c=>c[5]===id)))}catch{persistent=false}
-const eligible=c=>(!province||region(c[1])===province)&&(!only||favs.has(c[5]))
+const eligible=c=>fieldChecks.every(check=>check(c))&&(!province||region(c[1])===province)&&(!only||favs.has(c[5]))
 const heart='<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M12 21 3.5 12C-2 5 7 0 12 6c5-6 14-1 8.5 6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'
 function refreshShelf(){
  const b=$('#savedOnly')
@@ -87,8 +110,80 @@ let exact=params.get('model')||''
 for(const [el,key] of [[a,'area'],[t,'theme']]){
  if(params.get(key)){el.value=params.get(key);el.querySelector('span').textContent=el.value}
 }
+const fieldPanel=$('#fieldPanel'),expandFields=$('#expandFields')
+const fieldInputs=[...fieldPanel.querySelectorAll('input')]
+const groups=[...fieldPanel.querySelectorAll('[data-key]')]
+const fieldIndex={nick:0,car:2,place:1,design:3,note:6}
+const numbers=new Map(cars.map((c,i)=>[c[5],i+1]))
+let fieldLabels=[],fieldChecks=[]
+function toggleFields(open){
+ fieldPanel.hidden=!open
+ expandFields.setAttribute('aria-expanded',open)
+ $('#activeFields').hidden=open
+}
+expandFields.onclick=()=>toggleFields(fieldPanel.hidden)
+function clearIndependent(){
+ for(const el of fieldInputs)el.value=''
+ for(const group of groups)group.dataset.value=''
+}
+$('#clearFields').onclick=()=>{clearIndependent();render()}
+for(const el of fieldInputs){
+ el.value=params.get(el.name)||''
+ for(const event of ['input','change','compositionend','search'])el.addEventListener(event,queueSearch)
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)render()})
+}
+for(const group of groups){
+ for(const btn of group.querySelectorAll('button')){
+  if(params.get(group.dataset.key)===btn.value)group.dataset.value=btn.value
+  btn.onclick=()=>{group.dataset.value=group.dataset.value===btn.value?'':btn.value;render()}
+ }
+}
+function readFields(){
+ fieldChecks=[];fieldLabels=[]
+ const summary=$('#activeFields')
+ summary.replaceChildren()
+ function add(label,check,clear){
+  fieldLabels.push(label);fieldChecks.push(check)
+  const b=node('button',label+' ×')
+  b.title='移除 '+label;b.onclick=()=>{clear();render()}
+  summary.append(b)
+ }
+ for(const el of fieldInputs){
+  const v=el.value.trim()
+  if(!v)continue
+  const words=v.normalize('NFKC').toLowerCase().split(/\s+/)
+  const number=v.normalize('NFKC').replace(/^no\.?\s*/i,'')
+  add(el.parentElement.firstChild.textContent+' · '+v,
+   el.name==='number'?c=>/^\d+$/.test(number)&&numbers.get(c[5])===Number(number):c=>{
+    const text=c[fieldIndex[el.name]].normalize('NFKC').toLowerCase()
+    return words.every(word=>text.includes(word))
+   },()=>el.value='')
+ }
+ for(const group of groups){
+  const key=group.dataset.key,v=group.dataset.value
+  for(const btn of group.querySelectorAll('button')){
+   const on=v===btn.value
+   btn.setAttribute('aria-pressed',on)
+   if(!on)continue
+   const label=key==='missing'&&v!=='both'?btn.textContent+'未标注':btn.textContent
+   add(label,c=>{
+    if(key==='photos')return (c[7].length>1?'many':c[7].length?'one':'none')===v
+    if(key==='notes')return !!c[6]===(v==='yes')
+    const car=display(c[2])!==c[2],theme=display(c[3])!==c[3]
+    return v==='both'?car&&theme:v==='car'?car:theme
+   },()=>group.dataset.value='')
+  }
+ }
+ $('#fieldCount').textContent=fieldChecks.length?' · '+fieldChecks.length:''
+ $('#clearFields').hidden=!fieldChecks.length
+}
+
 function syncQuery(){
  const url=new URL(location.href)
+ for(const [key,val] of [...fieldInputs.map(el=>[el.name,el.value.trim()]),...groups.map(g=>[g.dataset.key,g.dataset.value])]){
+  if(val)url.searchParams.set(key,val)
+  else url.searchParams.delete(key)
+ }
  for(const [key,val] of [['area',a.value],['theme',t.value],['model',exact],['region',province]])val?url.searchParams.set(key,val):url.searchParams.delete(key)
  if(url.href!==location.href)history.replaceState(null,'',url.href)
 }
@@ -173,7 +268,7 @@ const normalizeText=v=>v.toLowerCase().replace(/\s+/g,' ')
 const searchText=cars.map(c=>normalizeText(c.slice(0,4).join(' ')))
 let lastIds=''
 function render(){
- refreshShelf();syncQuery();chip.hidden=!exact;chip.textContent='车型 · '+exact+'　×'
+ readFields();refreshShelf();syncQuery();chip.hidden=!exact;chip.textContent='车型 · '+exact+'　×'
  for(const el of [a,t])el.classList.toggle('active',!!el.value);const words=normalizeText(q.value.trim()).split(' ')
  const results=[]
  cars.forEach(([name,city,model,theme,img,id],i)=>{
@@ -281,8 +376,8 @@ $('form').onsubmit=e=>{
  cancelAnimationFrame(frame)
  render()
 }
-$('form').onreset=()=>{closePicker();only=false;province='';exact=a.value=t.value='';a.querySelector('span').textContent='全部地区';t.querySelector('span').textContent='全部主题';setTimeout(render)};d.onclose=()=>history.replaceState(null,'',location.href.split('#')[0]);onhashchange=detail;render();detail()
-</script><script src="fflate.js"></script><script src="poster.js?v=1.7.1"></script><button id="toTop" title="回到顶部" aria-label="回到顶部" hidden>
+$('form').onreset=()=>{closePicker();clearIndependent();only=false;province='';exact=a.value=t.value='';a.querySelector('span').textContent='全部地区';t.querySelector('span').textContent='全部主题';setTimeout(render)};d.onclose=()=>history.replaceState(null,'',location.href.split('#')[0]);onhashchange=detail;render();detail()
+</script><script src="fflate.js"></script><script src="poster.js?v=1.8.0"></script><button id="toTop" title="回到顶部" aria-label="回到顶部" hidden>
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M6 14l6-6 6 6M12 8v13"/></svg>
 </button>
 <script>
