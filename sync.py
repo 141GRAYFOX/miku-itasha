@@ -18,44 +18,57 @@ with sync_playwright() as p:
     im.save(buf,'WEBP',quality=80)
     photos[resp.url]=buf.getvalue()
    except Exception:pass
+ known=json.loads(Path('images.json').read_text())
  page.on('response',photo)
+ page.add_init_script('window.knownImages='+json.dumps(list(known))+""";new MutationObserver(()=>{for(let el of document.querySelectorAll('.image-wrapper img[data-lazy-src]'))if(knownImages.includes(el.id))el.removeAttribute('data-lazy-src')}).observe(document,{childList:true,subtree:true})""")
  page.goto(url,wait_until="domcontentloaded")
  page.wait_for_selector(".image-wrapper")
  page.wait_for_timeout(8000)
  rows={}
+ images={}
  for i in range(750):
-  page.wait_for_timeout(750)
+  page.wait_for_timeout(225)
   pos,end,items=page.evaluate("""()=>{let el=document.querySelector('[class*=hide-origin-scrollbar]'),s=el.scrollTop, out=[];
   for(let c of document.querySelectorAll('canvas'))if(c.rows&&c.isConnected&&c.getBoundingClientRect().top>-1500){
   let top=c.getBoundingClientRect().top+s, lines={};
   for(let [x,y,a] of c.rows.values())(lines[Math.round(y+top)]??=[]).push([x,a]);
   for(let y in lines)out.push([+y,lines[y].sort((a,b)=>a[0]-b[0]).map(v=>v[1]).join('').trim()])}
-  for(let img of document.querySelectorAll('.image-wrapper img'))out.push([Math.round(img.getBoundingClientRect().top+s),img.dataset.lazySrc||img.src]);
+  for(let img of document.querySelectorAll('.image-wrapper img'))if(img.getBoundingClientRect().height>0)out.push([Math.round(img.getBoundingClientRect().top+s),'@'+img.id+'|'+(img.dataset.lazySrc||img.src)]);
   return [s,el.scrollHeight-el.clientHeight,out]}""")
   for y,t in items:
-   if t and not t.startswith('data:'):rows[y]=t
+   if t.startswith('@') and '|' in t:
+    key,src=t[1:].split('|',1)
+    if key not in images or src.startswith('https://'):images[key]=(y,src)
+   elif t:rows[y]=t
   if pos>=end-1:break
-  page.evaluate("s=>document.querySelector('[class*=hide-origin-scrollbar]').scrollTop=s",pos+1450)
+  page.evaluate("s=>document.querySelector('[class*=hide-origin-scrollbar]').scrollTop=s",pos+1650)
  else:raise RuntimeError("Scroll failed")
- Path("rows.json").write_text(json.dumps(sorted(rows.items()),ensure_ascii=False),encoding="utf8")
- print(len(photos),sum(x in photos for x in rows.values()))
- print(pos,end,len(rows),sum('昵称' in x for x in rows.values()))
+ page.wait_for_timeout(2500)
 from catalog import parse,write
 import hashlib
 lines=[]
-for y,t in sorted(rows.items()):
- if t.startswith('https://'):
-  if not lines:continue
-  if t not in photos:raise RuntimeError('Missing photo, retaining last release')
-  file='img/'+hashlib.sha256(photos[t]).hexdigest()[:24]+'.webp'
-  Path('docs',file).write_bytes(photos[t])
+for y,t in sorted(list(rows.items())+[(y,'@'+key) for key,(y,src) in images.items()]):
+ if t.startswith('@'):
+  key=t[1:]
+  if known.get(key)=='img/0.webp':continue
+  if key in known:file=known[key]
+  else:
+   src=images[key][1]
+   if src not in photos:raise RuntimeError('New photo unavailable')
+   file='img/'+hashlib.sha256(photos[src]).hexdigest()[:24]+'.webp'
+   Path('docs',file).write_bytes(photos[src])
   lines.append('@'+file)
  elif t.startswith(('昵称','车型','车车型')):lines.append(t)
- elif lines:raise RuntimeError('Unexpected layout')
+ elif lines and not lines[-1].startswith('@'):lines[-1]+=t
+print('owners, cars, images',sum(x.startswith('昵称') for x in lines),sum(x.startswith(('车型','车车型')) for x in lines),len(images),flush=True)
 cars=parse(lines)
-if len(cars)<807 or sum(x.startswith('昵称') for x in lines)<715 or sum(not x[7] for x in cars)>1 or sum(len(x[7]) for x in cars)<len(cars):
- raise RuntimeError('Incomplete import, retaining last release')
+base=json.loads(Path('docs/data.js').read_text(encoding='utf8').split('=',1)[1].rsplit(',date=',1)[0])
+old={x[7][0]:x for x in base if x[7]}
+if len(cars)<807 or sum(x.startswith('昵称') for x in lines)<715 or sum(not x[7] for x in cars)>1 or sum(len(x[7]) for x in cars)<len(cars):raise RuntimeError('Incomplete import')
+for c in cars:
+ if c[4] in old:
+  prev=old[c[4]]
+  if prev[0]!=c[0] and prev[2]!=c[2]:raise RuntimeError('Uncertain image assignment')
+  c[5]=prev[5]
+assert len(set(c[5] for c in cars))==len(cars)
 write(cars,'docs')
-keep={f for c in cars for f in c[7]}
-for f in Path('docs/img').glob('*.webp'):
- if f.name!='0.webp' and f.as_posix()[5:] not in keep:f.unlink()
