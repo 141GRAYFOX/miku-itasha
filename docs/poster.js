@@ -13,7 +13,7 @@ function download(file,name){
 async function imageFor(c){
  if(!c[7].length)return null
  const local=files?.get(c[4].split('/').pop())
- const img=new Image(),url=local?URL.createObjectURL(local):c[4]
+ const img=new Image(),url=local?URL.createObjectURL(local):highRes(c[4])
  try{
   img.src=url;await img.decode()
   return img
@@ -27,6 +27,7 @@ async function paint(pageIndex,job){
  const canvas=document.createElement('canvas')
  const W=canvas.width=80+n*(w+20)-20,H=canvas.height=210+step*rows+80
  const ctx=canvas.getContext('2d',{alpha:false})
+ ctx.imageSmoothingQuality='high'
  const rect=(x,y,b,l,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,b,l)}
  function text(value,x,y,max,px,color,weight=600,right=false){
   ctx.font=weight+' '+px+'px Manrope,"PingFang SC","Microsoft YaHei",sans-serif'
@@ -75,7 +76,7 @@ async function paint(pageIndex,job){
  text('141grayfox.github.io/miku-itasha',40,H-33,W-365,29,'#a4c9c7')
  text(date,W-40,H-33,295,29,'#a4c9c7',600,true)
  try{
-  const file=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.92))
+  const file=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.95))
   if(!file)throw Error('生成失败，请减少每行车辆数后重试。')
   return file
  }finally{canvas.width=canvas.height=1}
@@ -112,7 +113,7 @@ function start(){
  $('#conditions').textContent=heading
  modal.showModal();modal.scrollTop=0
  if(location.protocol==='file:'&&!files){
-  $('#working').textContent='离线导出需要选择解压后的 img 文件夹'
+  $('#working').textContent='离线导出需要选择解压后的 hd 文件夹'
   controls(true)
   const input=document.createElement('input');input.type='file';input.webkitdirectory=true
   status.replaceChildren(input)

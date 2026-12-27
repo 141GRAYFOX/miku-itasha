@@ -1,8 +1,8 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>葱痛研 · 痛车图鉴</title>
 <link rel=preload as=font href="manrope.woff2" type="font/woff2" crossorigin>
-<link rel=stylesheet href="layout.css?v=1.10.0">
-<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><a class="version" href="sync.html" title="同步管理 · 仅站长可执行" aria-label="v1.10.0 同步管理">v1.10.0</a></b><div class="tabs"><a href="index.html" aria-current="page">痛车图鉴</a><a href="stats.html">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
-<link rel=stylesheet href="edition.css?v=1.10.0"><script src="region.js"></script>
+<link rel=stylesheet href="layout.css?v=1.11.0">
+<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><a class="version" href="sync.html" title="同步管理 · 仅站长可执行" aria-label="v1.11.0 同步管理">v1.11.0</a></b><div class="tabs"><a href="index.html" aria-current="page">痛车图鉴</a><a href="stats.html">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
+<link rel=stylesheet href="edition.css?v=1.11.0"><script src="region.js"></script>
 <main><form role="search">
 <label><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input id=q aria-label="搜索昵称、车型、地区或主题" placeholder="搜索昵称、车型、地区或主题" type=search autocomplete=off><kbd aria-hidden="true">/</kbd></label>
 <button type=button class=pick id=area aria-expanded=false aria-controls=picker aria-haspopup=listbox><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>全部地区</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -62,7 +62,7 @@
 <div class=pager><button id=backPage aria-label="上一页">←</button><span id=pageNo></span><button id=forwardPage aria-label="下一页">→</button></div>
 <button id=onePage>下载当前页 JPG</button><button id=allPages>全部下载 ZIP</button>
 <div id=exportStatus role=status></div>
-<p>每条记录使用首张照片，按当前排序排列，每页最多 4 行。手机可长按预览图保存。</p>
+<p>每条记录使用首张照片，按当前排序排列，每页最多 4 行。批量导出会加载高清照片，建议使用 Wi-Fi。手机可长按预览图保存。</p>
 </div></div></dialog>
 <dialog id=profile>
 <div class=detailTop><small id=serial></small><button id=closeCar aria-label="关闭详情">✕</button></div>
@@ -76,7 +76,7 @@
 </dialog>
 <dialog id=zoom><div id=pan><img alt="" id=full></div><div class=zoomTools><button id=minus aria-label="缩小">−</button><button id=scale>100%</button><button id=plus aria-label="放大">＋</button><button id=exitZoom>关闭</button></div></dialog>
 
-<script src="data.js?v=1.10.0"></script><script>
+<script src="data.js?v=1.11.0"></script><script>
 const $=s=>document.querySelector(s),grid=$('section'),d=$('#profile'),a=$('#area'),t=$('#theme'),q=$('#q')
 function node(tag,txt){let n=document.createElement(tag);n.textContent=txt;return n}
 const panel=$('#picker'),find=$('#find'),choices=$('#choices')
@@ -358,9 +358,26 @@ let selected,photoIndex=0,deck=[],level=1
 function saveLabel(id){
  const on=favs.has(id);$('#saveCar').innerHTML=heart+(on?'已收藏':'收藏');$('#saveCar').setAttribute('aria-pressed',on)
 }
+function highRes(src){return src.replace(/^img[/]/,'hd/')}
+let photoRequest=0
 function showPhoto(index){
  photoIndex=index
- $('#heroPhoto').src=selected[7][index]||selected[4]
+ const request=++photoRequest,src=selected[7][index]
+ const hero=$('#heroPhoto'),badge=$('#expand span')
+ hero.src=src||selected[4]
+ if(src){
+  badge.textContent='高清加载中…'
+  const large=new Image()
+  large.decoding='async'
+  large.onload=()=>{
+   if(request!==photoRequest||!d.open)return
+   hero.src=large.src
+   if(z.open)full.src=large.src
+   badge.textContent='⤢　查看大图 · '+large.naturalWidth+' × '+large.naturalHeight
+  }
+  large.onerror=()=>{if(request===photoRequest)badge.textContent='高清加载失败 · 查看预览图'}
+  large.src=highRes(src)
+ }
  $('#heroPhoto').alt=display(selected[2])+' · '+(index+1)
  $('#pages').replaceChildren()
  if(selected[7].length>1)selected[7].forEach((_,i)=>{
@@ -442,7 +459,7 @@ $('form').onsubmit=e=>{
  render()
 }
 $('form').onreset=()=>{closePicker();clearIndependent();sortKey.value='number';direction='asc';only=false;province='';exact=a.value=t.value='';a.querySelector('span').textContent='全部地区';t.querySelector('span').textContent='全部主题';setTimeout(render)};d.onclose=()=>history.replaceState(null,'',location.href.split('#')[0]);onhashchange=detail;render();detail()
-</script><script src="fflate.js"></script><script src="poster.js?v=1.10.0"></script><button id="toTop" title="回到顶部" aria-label="回到顶部" hidden>
+</script><script src="fflate.js"></script><script src="poster.js?v=1.11.0"></script><button id="toTop" title="回到顶部" aria-label="回到顶部" hidden>
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M6 14l6-6 6 6M12 8v13"/></svg>
 </button>
 <script>

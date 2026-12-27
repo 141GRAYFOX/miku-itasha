@@ -6,17 +6,12 @@ with sync_playwright() as p:
  b=p.chromium.launch(channel="msedge" if os.name=="nt" else None)
  page=b.new_page(viewport={"width":1280,"height":2400})
  page.add_init_script("""const proto=CanvasRenderingContext2D.prototype, orig=proto.fillText;proto.fillText=function(a,x,y,...r){let c=this.canvas;let pt=new DOMPoint(x,y).matrixTransform(this.getTransform());x=pt.x;y=pt.y;if(c.width>500)(c.rows??=new Map).set(Math.round(y)+'_'+Math.round(x),[x,y,a]);return orig.call(this,a,x,y,...r)}""")
- import io
- from PIL import Image,ImageOps
+ from variants import variants
  photos={}
  def photo(resp):
   if re.match(r'https://docimg\d+\.docs\.qq\.com/image/',resp.url) and resp.status==200:
    try:
-    im=ImageOps.exif_transpose(Image.open(io.BytesIO(resp.body()))).convert('RGB')
-    im.thumbnail((1050,900))
-    buf=io.BytesIO()
-    im.save(buf,'WEBP',quality=80)
-    photos[resp.url]=buf.getvalue()
+    photos[resp.url]=variants(resp.body())
    except Exception:pass
  known=json.loads(Path('images.json').read_text())
  page.on('response',photo)
@@ -83,8 +78,11 @@ for y,t in sorted(list(rows.items())+[(y,'@'+key) for key,(y,src) in images.item
   else:
    src=images[key][1]
    if src not in photos:raise RuntimeError('New photo unavailable: '+key)
-   file='img/'+hashlib.sha256(photos[src]).hexdigest()[:24]+'.webp'
-   Path('docs',file).write_bytes(photos[src])
+   thumb,large=photos[src]
+   filename=hashlib.sha256(large).hexdigest()[:24]+'.webp'
+   file='img/'+filename
+   Path('docs',file).write_bytes(thumb)
+   Path('docs/hd',filename).write_bytes(large)
   lines.append('@'+file)
  elif t.startswith(('昵称','车型','车车型')):lines.append(t)
  elif lines and not lines[-1].startswith('@'):lines[-1]+=t
