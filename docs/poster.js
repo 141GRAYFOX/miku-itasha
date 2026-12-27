@@ -109,7 +109,7 @@ async function preview(){
 $('#working').onclick=()=>{if(!blob)preview()}
 function start(){
  page=0;cols.value=records.length<=4?'2':records.length<=9?'3':'4'
- heading=[only?'我的收藏':'',province,groupLabel,a.value,t.value,exact,q.value.trim(),...fieldLabels].filter(Boolean).join(' · ')||'全部收录'
+ heading=[ownerCar?.[0],tag,only?'我的收藏':'',province,groupLabel,a.value,t.value,exact,q.value.trim(),...fieldLabels].filter(Boolean).join(' · ')||'全部收录'
  $('#conditions').textContent=heading
  modal.showModal();modal.scrollTop=0
  if(location.protocol==='file:'&&!files){

@@ -1,0 +1,124 @@
+#skin{padding:7px;color:#75fce0;background:#214148;border-radius:50%;display:grid;place-items:center}
+#skinLabel:not(:empty){z-index:9;position:absolute;right:3%;top:60px;background:#113036;color:#cafff3;border-radius:7px;padding:9px 14px;box-shadow:0 3px 16px #0003;font-size:13px}
+nav{gap:clamp(14px,2vw,38px)}
+@media(max-width:610px){nav{gap:5px}.tabs{gap:5px}.tabs a{padding-inline:2px}#skin{padding:5px}}
+@media(max-width:355px){nav b img{width:52px}nav b{gap:3px}.tabs a{font-size:12px}.version{font-size:10px}}
+.topicBox #topicSelect{appearance:auto;position:static;width:auto;height:38px;max-width:190px;border:1px solid #cbded9;color:#125549;background:white;border-radius:9px;padding:0 10px!important;font:650 14px var(--sans)}
+#views{display:flex;gap:5px;margin-top:14px;padding:5px;border-radius:12px;width:fit-content;background:#dfeae8}
+#views button{background:none;color:#406260;font-size:14px;padding:8px 15px;font-weight:650}
+#views button[aria-pressed=true]{background:white;color:#005d50;box-shadow:0 2px 7px #0a373514}
+.person{font-weight:700;max-width:100%}
+.person:hover,#owner a:hover{text-decoration:underline;color:#009177}
+#owner a{color:#037868;font-weight:700}
+#garage:not([hidden]){display:flex;align-items:center;gap:21px;background:#123139;color:white;padding:24px;border-radius:18px;margin-top:20px;flex-wrap:wrap;overflow-wrap:anywhere}
+#garageInitial{width:78px;height:78px;display:grid;place-items:center;background:#6dfad9;color:#102e36;font-size:36px;border-radius:24px;font-weight:800}
+#garage small,#garage a{color:#70fada}
+#garage h2{margin:7px 0;font-size:28px}
+#garage p{margin:4px 0 0;color:#bdd4d3;font-size:13px}
+.garageLinks{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:14px}
+.garageLinks button{background:#65f7d9;color:#102d33}
+#tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#tags a{font-size:13px;background:#cef6eb;color:#006557;border-radius:18px;padding:5px 11px}
+#profile #makePrint,#printDialog #savePrint{margin-top:12px;background:#57eccf;color:#0f3234;width:100%;font-weight:750}
+#profile #makePrint:disabled{display:none}
+.surface{display:contents}
+section[data-view=fall]{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));grid-auto-rows:4px;gap:0 15px;align-items:start}
+section[data-view=fall] .surface{display:block}
+section[data-view=fall] article{grid-row-end:span var(--span,95)}
+section[data-view=fall] article{break-inside:avoid;margin:0 0 15px}
+section[data-view=fall] img{height:auto;aspect-ratio:var(--photoRatio,1.4);min-height:95px;object-fit:contain}
+section[data-view=wall]{gap:7px;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr))}
+section[data-view=wall] article{border-radius:7px;position:relative;border:0}
+section[data-view=wall] aside{display:none}
+section[data-view=wall] .cover h2,section[data-view=wall] .cover small,section[data-view=wall] .cover:after,section[data-view=wall] .heart{opacity:0;transition:opacity .2s}
+section[data-view=wall] article:is(:hover,:focus-within) .cover>*,
+section[data-view=wall] article:is(:hover,:focus-within) .cover:after{opacity:1}
+section[data-view=wall] .cover h2{font-size:17px}
+section[data-view=list]{display:flex;flex-direction:column;gap:8px}
+section[data-view=list] article{display:grid;grid-template-columns:142px 1fr;align-items:center;border-radius:10px}
+section[data-view=list] .cover{position:static}
+section[data-view=list] .cover img{height:91px;object-fit:cover}
+section[data-view=list] .cover:after,section[data-view=list] .cover h2,section[data-view=list] .cover small{display:none}
+section[data-view=list] .heart{top:calc(50% - 19px);right:14px}
+section[data-view=list] aside{display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:center;gap:12px;padding:12px 110px 12px 22px;min-height:88px}
+.listName{display:none}
+section[data-view=list] .listName{display:block;font-weight:750}
+section[data-view=list] .listName span{font-size:12px;position:static;background:none;color:#597871;display:block;padding:0}
+section[data-view=list] .line,section[data-view=list] p{margin:0}
+section[data-view=list] .launch{right:63px;top:calc(50% - 19px)}
+section[data-view=list] mark{justify-self:start}
+section[data-view=list] p{grid-column:1/-1;font-size:13px}
+@media(max-width:720px){
+ #views{width:100%;gap:2px}
+ #views button{flex:1;font-size:13px;padding:8px 0}
+ #garage:not([hidden]){gap:14px;padding:16px}
+ section[data-view=wall]{grid-template-columns:1fr 1fr;gap:4px}
+ section[data-view=fall]{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
+ section[data-view=fall] .cover h2{font-size:15px;left:8px;bottom:6px}
+ section[data-view=fall] .cover small{font-size:10px;top:6px;padding:4px 13px 4px 6px}
+ section[data-view=fall] .heart{width:28px;height:28px;right:6px;top:5px}
+ section[data-view=fall] aside{padding:9px;min-height:0}
+ section[data-view=fall] .launch{display:none}
+ section[data-view=fall] .line{display:block;margin-bottom:4px}
+ section[data-view=fall] .line span{display:block}
+ section[data-view=fall] mark{font-size:12px}
+ section[data-view=list] article{grid-template-columns:30% 1fr}
+ section[data-view=list] aside{display:block;padding:10px 43px 10px 11px;font-size:14px}
+ section[data-view=list] .listName span{display:none}
+ section[data-view=list] .line{display:block;font-size:12px;margin:3px 0}
+ section[data-view=list] mark{font-size:12px;padding:2px 5px}
+ section[data-view=list] .launch{display:none}
+ section[data-view=list] .heart{right:5px;top:8px;width:31px;height:31px}
+}
+@media(hover:none){section[data-view=wall] .heart{display:none}}
+.seriesBlock{background:white;border-radius:18px;padding:22px;margin:18px 0}
+.seriesBlock p{font-size:14px}
+#seriesList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+#seriesList a{position:relative;display:flex;justify-content:space-between;gap:5px;background:#eff6f4;padding:13px 14px;border-radius:10px;overflow:hidden}
+#seriesList a:hover{background:#cbfaef}
+#seriesList a div{position:absolute;left:0;bottom:0;background:#0ab59b;height:4px;transform-origin:left;animation:growX .4s var(--ease)}
+#seriesList a b{color:#007d65}
+#printDialog{width:min(94vw,820px);max-height:94dvh}
+#printDialog button{position:static;width:auto;height:auto;line-height:1.3;border-radius:8px;font-size:14px;padding:12px;box-shadow:none}
+#printDialog #exitPrint{background:#234149;color:white}
+.printBody{display:grid;grid-template-columns:1.55fr 1fr}
+.canvasBox{background:#0e232b;display:grid;place-items:center;min-height:180px;color:white;padding:18px}
+#printPreview{max-height:72dvh;aspect-ratio:auto;object-fit:contain;background:transparent}
+#printPreview[hidden]{display:none}
+.printMenu{padding:22px;min-width:0}
+.printMenu label{display:flex;gap:8px;font-size:14px;margin-top:14px;align-items:center}
+.printMenu input{flex:none;accent-color:#008977;max-width:100%}
+.printMenu p{font-size:13px}
+#palettes{display:flex;flex-wrap:wrap;gap:8px}
+#printDialog #palettes button{background:#edf4f2;color:#153639;display:flex;align-items:center;gap:7px}
+#palettes button:before{content:'';width:14px;height:14px;border-radius:50%;background:var(--swatch);box-shadow:0 0 0 1px #0002}
+#palettes [aria-pressed=true]{outline:2px solid #00af98}
+#savePrint:disabled{opacity:.4}
+@media(max-width:680px){.printBody{display:block}.printMenu{padding:14px}.printMenu h2{display:none}#printPreview{max-height:40dvh}.canvasBox{padding:10px}#printDialog #palettes button{padding:8px}}
+:root[data-skin=dark]{color-scheme:dark;--paper:#142a32;--field:#203943;--muted:#b4cacc;--mint:#66f2cf;--fg:#ebf4f3;--line:#304953}
+[data-skin=dark] body{background:#091b22;color:var(--fg)}
+[data-skin=dark] :is(article,article aside,form,.advanced #fieldPanel,.sortBy,.sortBy select,#picker,dialog,.browse,.metrics div,.side,.rank,.years,.seriesBlock,.groupControls>div,#ring div,.panel){background:var(--paper);color:var(--fg);border-color:var(--line)}
+[data-skin=dark] :is(form label,form .pick,input,#topicSelect,#find,#views,#savedOnly,#expandFields,.switches button,.groupControls button,.rank button,#more,#provinces button,.settings select,#seriesList a,#result){background:var(--field);color:var(--fg);box-shadow:none;border-color:var(--line)}
+[data-skin=dark] :is(p,article .line span,article p,dialog p,#stamp,#summary,#choices span,#facts small,.row sup,#provinces span:last-child,.groupControls,footer,.plot a,#sortHint,.fields label,.switches b,#fieldPanel p,#regionBase,#result span,.listName span,#exportStatus){color:var(--muted)!important}
+[data-skin=dark] form input{background:none;color:var(--fg)}
+[data-skin=dark] input::placeholder{color:#a5bbbd}
+[data-skin=dark] :is(#clearFields,#facts a,#owner a,#seriesList b,.metrics b,.plot b,.back,#result b,h2 small,footer a,#views button,.sortBy){color:var(--mint)}
+[data-skin=dark] :is(.tabs,#choices .cursor,#choices>div:hover,.row:hover,#seriesList a:hover,#provinces a:hover){background:#214149}
+[data-skin=dark] .tabs{background:none}
+[data-skin=dark] :is(#views button[aria-pressed=true],.groupControls button[aria-pressed=true],.switches button[aria-pressed=true],form .pick.active,#expandFields[aria-expanded=true],#exportGrid){background:#60ebcc;color:#092b30}
+[data-skin=dark] :is(.sortBy select,.fields input,#poster select,select option){background:var(--field);color:var(--fg)}
+[data-skin=dark] :is(article .line,#facts>div,.browse){border-color:var(--line)}
+[data-skin=dark] .track{background:#314954}
+[data-skin=dark] .row:nth-child(n+4) i{color:var(--bar)}
+[data-skin=dark] .years .plot{background:none}
+[data-skin=dark] .preview{background:#0a1d24}
+[data-skin=dark] .row:focus-visible{background:#26525c}
+[data-skin=dark] #choices [aria-selected=true]{color:#73fcdf}
+[data-skin=dark] :is(#profile #copy,#profile #prev,#profile #next,#poster .pager button){background:#244650;color:var(--fg)}
+[data-skin=dark] #views button:not([aria-pressed=true]){color:#c4dad9}
+[data-skin=dark] .sortBy svg,[data-skin=dark] form .pick:not(.active) svg,[data-skin=dark] form label svg{color:var(--mint)}
+[data-skin=dark] #choices span{color:#bfdbd8}
+[data-skin=dark] #ring div{color:#b5cecf}
+[data-skin=dark] #ring b{color:#e1f8f4}
+[data-skin=dark] #savedOnly[aria-pressed=true]{background:#56374c}
+[data-skin=dark] .printMenu input[type=checkbox]{accent-color:#59f4cd}

@@ -1,15 +1,16 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>葱痛研 · 痛车图鉴</title>
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script src="skin.js?v=2.0.0"></script><title>葱痛研 · 痛车图鉴</title>
 <link rel=preload as=font href="manrope.woff2" type="font/woff2" crossorigin>
-<link rel=stylesheet href="layout.css?v=1.13.0">
-<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><a class="version" href="sync.html" title="同步管理 · 仅站长可执行" aria-label="v1.13.0 同步管理">v1.13.0</a></b><div class="tabs"><a href="index.html" aria-current="page">痛车图鉴</a><a href="stats.html">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
-<link rel=stylesheet href="edition.css?v=1.13.0"><script src="region.js?v=1.13.0"></script>
-<main><form role="search">
+<link rel=stylesheet href="layout.css?v=2.0.0">
+<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><a class="version" href="sync.html" title="同步管理 · 仅站长可执行" aria-label="v2.0.0 同步管理">v2.0.0</a></b><div class="tabs"><a href="index.html" aria-current="page">痛车图鉴</a><a href="stats.html">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a><button id=skin aria-label="切换显示模式"></button><span id=skinLabel role=status></span></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
+<link rel=stylesheet href="edition.css?v=2.0.0"><script src="region.js?v=2.0.0"></script>
+<link rel=stylesheet href="studio.css?v=2.0.0"><main><div id=garage hidden><div id=garageInitial></div><div><small>OWNER GARAGE　 /　 车主主页</small><h2 id=garageName></h2><div id=garageMeta></div><p>按原册相同昵称和活动地区归组，包含历史车辆。</p></div><div class=garageLinks><button id=garageCopy>复制主页链接</button><a href="index.html">全部车辆 ↗</a></div></div>
+<form role="search">
 <label><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input id=q aria-label="搜索昵称、车型、地区或主题" placeholder="搜索昵称、车型、地区或主题" type=search autocomplete=off><kbd aria-hidden="true">/</kbd></label>
 <button type=button class=pick id=area aria-expanded=false aria-controls=picker aria-haspopup=listbox><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>全部地区</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
 <button type=button class=pick id=theme aria-expanded=false aria-controls=picker aria-haspopup=listbox><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg><span>全部主题</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
 <button type=reset aria-label="重置搜索和筛选" title="重置搜索和筛选"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span>重置</span></button>
 </form><div class="advanced">
-<div class="advBar">
+<div class="advBar"><label class="topicBox"><select id=topicSelect aria-label="标签筛选"><option value="">全部标签</option></select></label>
 <button id="expandFields" aria-expanded="false" aria-controls="fieldPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h6m4 0h8M3 17h9m4 0h5"/><circle cx="11" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg>更多筛选<span id="fieldCount"></span><i aria-hidden="true">⌄</i></button>
 <button id="clearFields" hidden>清除独立条件</button>
 </div>
@@ -49,7 +50,7 @@
 <option value="themeCount">主题收录量</option>
 </select></label>
 <button id="sortDir" type="button"></button></div>
-<div class="tools"><span id=stamp></span><button id=savedOnly aria-pressed=false></button><button id=exportGrid aria-haspopup=dialog><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>导出拼图</button></div></div><div id="sortHint"></div><section></section></main><dialog id=poster aria-labelledby=posterTitle>
+<div class="tools"><span id=stamp></span><button id=savedOnly aria-pressed=false></button><button id=exportGrid aria-haspopup=dialog><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>导出拼图</button></div></div><div id="sortHint"></div><div id=views role=group aria-label="浏览方式"><button data-view=cards>标准卡片</button><button data-view=fall>瀑布流</button><button data-view=wall>图片墙</button><button data-view=list>紧凑列表</button></div><section></section></main><dialog id=poster aria-labelledby=posterTitle>
 <div class=detailTop><h2 id=posterTitle>导出搜索结果</h2><button id=quitPoster aria-label="关闭拼图">✕</button></div>
 <div class=sheet>
 <div class=preview><img id=proof hidden alt="拼图预览，可长按保存"><span id=working></span></div>
@@ -68,15 +69,19 @@
 <div class=detailTop><small id=serial></small><button id=closeCar aria-label="关闭详情">✕</button></div>
 <div class=profileBody>
 <div class=stage><button id=expand title="点击放大照片"><img id=heroPhoto alt=""><span>⤢　查看大图</span></button><div id=pages></div></div>
-<aside><h2 id=carTitle></h2><p id=owner></p><div id=facts></div>
-<div class=actions><button id=saveCar></button><button id=copy>复制链接</button></div><div id=feedback role=status></div>
+<aside><h2 id=carTitle></h2><p id=owner></p><div id=tags></div><div id=facts></div>
+<div class=actions><button id=saveCar></button><button id=copy>复制链接</button></div><button id=makePrint>生成单车海报 ↗</button><div id=feedback role=status></div>
 <input id=shareText readonly hidden aria-label="车辆链接">
 </aside></div>
 <div class=browse><button id=prev>← 上一辆</button><span id=position></span><button id=next>下一辆 →</button></div>
 </dialog>
+<dialog id=printDialog aria-label="单车分享海报"><div class=detailTop><small>ITASHA　 /　 单车海报</small><button id=exitPrint aria-label="关闭海报">✕</button></div>
+<div class=printBody><div class=canvasBox><img hidden id=printPreview alt="单车海报预览"><span id=printLoad></span></div><div class=printMenu><h2>选择配色</h2><div id=palettes></div>
+<label><input id=fullPic type=checkbox checked> 保留完整照片</label><label><input id=showDriver type=checkbox checked> 显示车友昵称和地区</label>
+<button id=savePrint>下载高清海报</button><p>1440 × 1920 JPG · 支持长按保存。扫码可打开公开车辆详情。</p><input type=file id=offlinePhoto accept="image/*" hidden></div></div></dialog>
 <dialog id=zoom><div id=pan><img alt="" id=full></div><div class=zoomTools><button id=minus aria-label="缩小">−</button><button id=scale>100%</button><button id=plus aria-label="放大">＋</button><button id=exitZoom>关闭</button></div></dialog>
 
-<script src="data.js?v=1.13.0"></script><script src="groups.js?v=1.13.0"></script><script>
+<script src="data.js?v=2.0.0"></script><script src="groups.js?v=2.0.0"></script><script src="sizes.js?v=2.0.0"></script><script src="topics.js?v=2.0.0"></script><script>
 const $=s=>document.querySelector(s),grid=$('section'),d=$('#profile'),a=$('#area'),t=$('#theme'),q=$('#q')
 function node(tag,txt){let n=document.createElement(tag);n.textContent=txt;return n}
 const panel=$('#picker'),find=$('#find'),choices=$('#choices')
@@ -88,7 +93,7 @@ let province=params.get('region')||'',only=false,favs=new Set(),persistent=true
 try{favs=new Set(JSON.parse(localStorage.getItem('itasha-favs')||'[]').filter(id=>cars.some(c=>c[5]===id)))}catch{persistent=false}
 let rawArea=params.get('rawArea')==='1'||/[／/、，,]/.test(params.get('area')||'')
 function areaMatches(city){return !a.value||(rawArea?city===a.value:cityList(city).includes(rankLabel(1,a.value)))}
-const eligible=c=>(!groupIndex||(groupIndex===1?cityList(c[1]).includes(groupLabel):rankLabel(groupIndex,c[groupIndex])===groupLabel))&&fieldChecks.every(check=>check(c))&&(!province||regionListFor(c[1]).includes(province))&&(!only||favs.has(c[5]))
+const eligible=c=>inGarage(c)&&(!tag||tagList(c).includes(tag))&&(!groupIndex||(groupIndex===1?cityList(c[1]).includes(groupLabel):rankLabel(groupIndex,c[groupIndex])===groupLabel))&&fieldChecks.every(check=>check(c))&&(!province||regionListFor(c[1]).includes(province))&&(!only||favs.has(c[5]))
 const heart='<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M12 21 3.5 12C-2 5 7 0 12 6c5-6 14-1 8.5 6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'
 function refreshShelf(){
  $('#groupFilter').hidden=!groupIndex
@@ -120,10 +125,18 @@ function makeCard(c,i){
  open.className='launch';open.setAttribute('aria-label','查看 '+name+' 的车辆详情');open.setAttribute('aria-haspopup','dialog')
  media.append(pic,node('small','NO. '+serial(i)),save,title)
  if(photos.length>1)title.append(node('span','　'+photos.length+' 图'))
- line.className='line';line.append(node('b',name),node('span',city))
- box.append(line,node('mark',display(theme,'-')),open)
+ const person=node('a',name);person.className='person';person.title='查看车主主页';person.href=garageURL(c);person.onclick=e=>e.stopPropagation()
+ line.className='line';line.append(person,node('span',city))
+ const modelName=node('div',display(model,'-'));modelName.className='listName';modelName.prepend(node('span','NO. '+serial(i)))
+ box.append(modelName,line,node('mark',display(theme,'-')),open)
  if(note)box.append(node('p',note))
- card.append(media,box);card.onclick=()=>location.hash=id
+ const [width,height]=window.photoSizes?.[img]||[800,500]
+ pic.style.setProperty('--photoRatio',width+'/'+height)
+ const surface=node('div','');surface.className='surface';surface.append(media,box);card.append(surface)
+ if(grid.dataset.view==='fall')measure.observe(surface)
+ card.onclick=()=>location.hash=id
+ media.tabIndex=0;media.setAttribute('aria-label','查看 '+name+' 的 '+model)
+ media.onkeydown=e=>{if(e.target===media&&['Enter',' '].includes(e.key)){e.preventDefault();card.click()}}
  return card
 }
 
@@ -201,6 +214,7 @@ function readFields(){
 
 function syncQuery(){
  const url=new URL(location.href)
+ if(tag)url.searchParams.set('tag',tag);else url.searchParams.delete('tag')
  if(sortKey.value==='number'&&direction==='asc'){
   url.searchParams.delete('sort');url.searchParams.delete('dir')
  }else{
@@ -339,6 +353,57 @@ function orderResults(ids){
  })
 }
 
+const ownerCar=cars.find(c=>c[5]===params.get('owner'))
+const inGarage=c=>!ownerCar||ownerKey(c)===ownerKey(ownerCar)
+const garageURL=c=>'index.html?owner='+encodeURIComponent(garages.get(ownerKey(c))[0][5])
+let tag=params.get('tag')||''
+function tagLink(label){
+ const link=node('a',label)
+ link.href='index.html?tag='+encodeURIComponent(label)
+ return link
+}
+const measure=new ResizeObserver(items=>{
+ if(grid.dataset.view!=='fall')return
+ for(const {target,contentRect} of items)if(contentRect.height>0)
+  target.parentElement.style.setProperty('--span',Math.ceil((contentRect.height+14)/4))
+})
+function setupV2(){
+ const buttons=document.querySelectorAll('#views button')
+ function setView(v){
+  grid.dataset.view=v
+  measure.disconnect()
+  if(v==='fall')for(const item of grid.querySelectorAll('.surface'))measure.observe(item)
+  for(const b of buttons)b.setAttribute('aria-pressed',b.dataset.view===v)
+ }
+ setView(pref('view','cards'))
+ for(const b of buttons)b.onclick=()=>{storePref('view',b.dataset.view);setView(b.dataset.view)}
+ const select=$('#topicSelect')
+ for(const [key,label] of [['series','主题系列'],['characters','角色'],['years','主题年份'],['brand','汽车 / 摩托品牌']]){
+  const group=node('optgroup','');group.label=label
+  const counts=new Map()
+  for(const c of cars)if(inGarage(c))for(const v of topics.get(c[5])[key])counts.set(v,(counts.get(v)||0)+1)
+  for(const [v,n] of [...counts].sort((a,b)=>key==='years'?b[0].localeCompare(a[0]):b[1]-a[1]))group.append(new Option(v+' · '+n,v))
+  if(group.children.length)select.append(group)
+ }
+ select.value=tag
+ if(!select.value)tag=''
+ select.onchange=()=>{tag=select.value;render()}
+ if(ownerCar){
+  const ownerGroup=garages.get(ownerKey(ownerCar)),box=$('#garage')
+  box.hidden=false
+  $('#garageName').textContent=ownerCar[0]
+  $('#garageMeta').textContent=ownerCar[1]+'　/　'+ownerGroup.length+' 条车辆记录'
+  $('#garageInitial').textContent=Array.from(ownerCar[0])[0]
+  document.title=ownerCar[0]+'的车库 · 葱痛研'
+  $('#garageCopy').onclick=async()=>{
+   const link='https://141grayfox.github.io/miku-itasha/'+garageURL(ownerCar)
+   try{await navigator.clipboard.writeText(link);$('#garageCopy').textContent='已复制链接'}catch{prompt('复制车主主页链接',link)}
+  }
+ }
+}
+setupV2()
+
+
 let lastIds=''
 function render(){
  readFields();refreshShelf();syncQuery();chip.hidden=!exact;chip.textContent='车型 · '+exact+'　×'
@@ -359,7 +424,10 @@ if(ids!==lastIds){
  for(const id of results){
   const card=cards.get(id)
   if(card===next)next=next.nextElementSibling
-  else grid.insertBefore(card,next)
+  else {
+   grid.insertBefore(card,next)
+   if(grid.dataset.view==='fall')measure.observe(card.firstElementChild)
+  }
  }
  lastIds=ids
 }
@@ -401,7 +469,9 @@ function detail(){
  selected=c
  const [name,city,model,theme,img,id,note,photos]=c
  $('#serial').textContent='ITASHA　 /　 NO. '+serial(cars.indexOf(c))
- $('#carTitle').textContent=display(model);$('#owner').textContent='车友　'+name
+ $('#carTitle').textContent=display(model);const driver=node('a',name+' · 车主主页 ↗');driver.href=garageURL(c)
+ $('#owner').replaceChildren(driver)
+ $('#tags').replaceChildren(...tagList(c).map(tagLink))
  $('#facts').replaceChildren()
  for(const [label,v,key] of [['活动地区',city,'area'],['痛车主题',theme,'theme'],['车型',model,'model'],['备注',note,'']]){
   if(!v)continue
@@ -410,7 +480,7 @@ function detail(){
   row.append(node('small',label),link);$('#facts').append(row)
  }
  if(c[8])$('#facts').append(node('p','车友备注：“'+c[8]+'”。原册未指明对应车辆。'))
- $('#expand').disabled=!photos.length
+ $('#makePrint').disabled=$('#expand').disabled=!photos.length
  $('#position').textContent=(deck.indexOf(id)+1)+' / '+deck.length
  $('#prev').disabled=$('#next').disabled=deck.length<2
  $('#feedback').textContent='';$('#shareText').hidden=true
@@ -468,8 +538,8 @@ $('form').onsubmit=e=>{
  cancelAnimationFrame(frame)
  render()
 }
-$('form').onreset=()=>{closePicker();clearIndependent();sortKey.value='number';direction='asc';only=false;rawArea=false;groupIndex=0;groupLabel='';province='';exact=a.value=t.value='';a.querySelector('span').textContent='全部地区';t.querySelector('span').textContent='全部主题';setTimeout(render)};d.onclose=()=>history.replaceState(null,'',location.href.split('#')[0]);onhashchange=detail;render();detail()
-</script><script src="fflate.js"></script><script src="poster.js?v=1.13.0"></script><button id="toTop" title="回到顶部" aria-label="回到顶部" hidden>
+$('form').onreset=()=>{closePicker();clearIndependent();tag='';$('#topicSelect').value='';sortKey.value='number';direction='asc';only=false;rawArea=false;groupIndex=0;groupLabel='';province='';exact=a.value=t.value='';a.querySelector('span').textContent='全部地区';t.querySelector('span').textContent='全部主题';setTimeout(render)};d.onclose=()=>history.replaceState(null,'',location.href.split('#')[0]);onhashchange=detail;render();detail()
+</script><script src="fflate.js"></script><script src="poster.js?v=2.0.0"></script><button id="toTop" title="回到顶部" aria-label="回到顶部" hidden>
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M6 14l6-6 6 6M12 8v13"/></svg>
 </button>
 <script>
@@ -485,4 +555,4 @@ topButton.onclick=()=>{
 addEventListener('scroll',updateTopButton,{passive:true})
 addEventListener('pageshow',updateTopButton)
 updateTopButton()
-</script></html>
+</script><script src="qr.js"></script><script src="print.js?v=2.0.0"></script></html>
