@@ -140,3 +140,30 @@ article:focus-within{outline:2px solid #009d84}
  .viewport.magnified #map{width:205%;height:205%}
  #mapZoom{right:auto;left:0;padding:6px;font-size:12px}
 }
+.resultBar{flex-wrap:wrap}
+#exportGrid{display:flex;gap:7px;align-items:center;padding:8px 14px;background:#123438;color:#68ffde;font-weight:700;font-size:14px}
+#exportGrid:disabled,#poster button:disabled{opacity:.45;cursor:default}
+#poster{width:min(94vw,960px);border-radius:16px;color:#143336;max-height:94dvh}
+#poster h2{font-size:18px;margin:0}
+#poster button{position:static;width:auto;height:auto;padding:12px;box-shadow:none;border-radius:9px;line-height:1.3;font-weight:650}
+#poster #quitPoster{background:#22484b;color:white;padding:8px 12px}
+.sheet{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(308px,1fr)}
+.preview{background:#dceae7;display:grid;place-items:center;padding:18px;min-height:200px}
+#proof{width:100%;height:auto;max-height:70dvh;aspect-ratio:auto;object-fit:contain;background:none}
+#proof[hidden],#working:empty{display:none}
+.settings{padding:24px;font-size:15px}
+.settings b{font-size:18px}
+.settings p,#exportStatus{font-size:13px;color:#45615d;overflow-wrap:anywhere}
+.settings label,.pager{display:flex;align-items:center;gap:8px;margin:16px 0}
+.settings input{flex:none;accent-color:#008975;width:17px;height:17px}
+#poster select{position:static;appearance:auto;width:auto;min-width:116px;height:auto;margin-left:auto;padding:8px!important;border:1px solid #c8ded9;background:#f1f7f5;color:#163435;border-radius:7px;font:inherit}
+.pager{justify-content:space-between;border-top:1px solid #dbeae7;padding-top:14px}
+#poster .pager button{background:#edf5f4;padding:8px 15px}
+#poster #onePage,#poster #allPages{width:100%;margin-bottom:10px;background:#163637;color:white}
+#poster #allPages{background:#51efd0;color:#153438}
+@media(max-width:720px){
+ .sheet{display:block}.preview{padding:10px;min-height:120px}#proof{max-height:34dvh}
+ .settings{padding:15px}.settings label,.pager{margin:10px 0}
+ .resultBar .tools{gap:6px}.tools #stamp{display:none}
+ #exportGrid{font-size:13px;padding:8px 10px}
+}
