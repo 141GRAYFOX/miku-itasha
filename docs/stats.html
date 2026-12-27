@@ -1,0 +1,92 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>葱痛研 · 汇总统计</title>
+<link rel=stylesheet href="layout.css?v=1.3.0">
+<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><span class="version">v1.3.0</span></b><div class="tabs"><a href="index.html">痛车图鉴</a><a href="stats.html" aria-current="page">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA STATISTICS　/　HATSUNE MIKU</small><h1>汇总统计 <strong>STATS</strong></h1><span id=when></span>　 /　 点击图表查看对应车辆</div></header>
+<style>
+header>div{padding:26px 0}
+header>div:after{content:'02';font-size:210px}
+h1{font-size:clamp(34px,4.4vw,60px)}
+.metrics,.charts{display:grid;gap:16px;margin:20px 0}
+.metrics{grid-template-columns:repeat(4,1fr)}
+.metrics div,.rank,.years{background:white;border-radius:14px;padding:clamp(16px,1.45vw,32px);min-width:0}
+.metrics div{position:relative;overflow:hidden;color:#48615f;font-size:14px}
+.metrics div:first-child{background:#123438;color:#b9e4db}
+.metrics b{display:block;color:#123438;font:italic 900 clamp(33px,3.1vw,56px) Arial;margin-top:6px}
+.metrics div:first-child b{color:#57f5d2}
+.metrics div:after{content:'';position:absolute;bottom:0;right:14px;width:44px;height:30%;transform:skew(-22deg);background:repeating-linear-gradient(90deg,#10cbb82b 0 10px,transparent 10px 15px)}
+.charts{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.rank{--ink:#008777;--bar:#1ecaae}
+.rank:nth-child(2){--ink:#bb346a;--bar:#f7689d}
+.rank:nth-child(3){--ink:#4163b9;--bar:#719aff}
+h2{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px}
+h2 small{color:var(--ink,#008777)}
+.row{display:grid;grid-template-columns:23px 1fr auto;gap:6px 10px;padding:7px 4px;align-items:center;border-radius:6px;font-size:14px}
+.row:hover,.row:focus-visible{background:#f2f6f5}
+.row i{font:bold italic 13px Arial;color:var(--ink)}
+.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row b{font-variant-numeric:tabular-nums}
+.track{grid-column:2/-1;background:#edf3f2;height:6px;border-radius:4px}
+.track div{height:100%;border-radius:4px;background:var(--bar)}
+.rank button{width:100%;background:#f1f6f5;color:#345552;margin-top:14px;font-size:14px}
+.rank button:hover{background:#d6faf2}
+.rows{max-height:470px;overflow:auto;scrollbar-width:thin}
+.years{margin-bottom:18px}
+.plot{display:flex;overflow-x:auto;gap:8px}
+.plot a{flex:1;min-width:42px;display:flex;flex-direction:column;align-items:center;justify-content:end;height:196px;gap:7px;font-size:13px;color:#476260}
+.plot div{width:66%;max-width:76px;border-radius:4px 4px 0 0;background:#10bda5;min-height:3px}
+.plot a:hover div,.plot a:focus-visible div{background:#ff568c}
+.plot b{color:#163c3b}
+footer{margin:0 0 40px;color:#526a69;font-size:13px;line-height:1.8}
+footer a{color:#007567}
+@media(max-width:960px){.charts{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}.rank:last-child{grid-column:1/-1}}
+@media(max-width:650px){.charts{grid-template-columns:1fr}.metrics,.charts{gap:10px;margin:12px 0}header>div:after{font-size:145px}header>div{font-size:12px}h2{font-size:18px}.plot{gap:3px}}
+</style>
+<main>
+<div class=metrics></div>
+<div class=charts></div>
+<div class=years><h2>赛车未来 · 各版本收录量 <small>RACING MIKU</small></h2><div class=plot></div></div>
+<footer>按名录中的车型记录计数，同一车友的多辆车分别计入。地区、主题和车型按原文分组，复合条目不拆分，未填写的车型和主题不参与排行。赛车未来按主题版本年份统计，仅计入名称完全匹配的记录，年份不代表收录时间。<br><a href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ">查看腾讯文档原册 ↗</a></footer>
+</main>
+<script src="data.js"></script>
+<script>
+const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n}
+const fields=['','area','model','theme']
+function counts(i){
+ const m=new Map()
+ for(const c of cars){
+  const v=c[i]
+  if(v&&!/^[-−—–]+$/.test(v))m.set(v,(m.get(v)||0)+1)
+ }
+ return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh'))
+}
+const sets=[[],counts(1),counts(2),counts(3)]
+document.querySelector('#when').textContent='数据快照 '+date
+for(const [label,n] of [['收录记录',cars.length],['活动地区',sets[1].length],['主题种类',sets[3].length],['车型种类',sets[2].length]]){
+ const box=el('div',label);box.append(el('b',n));document.querySelector('.metrics').append(box)
+}
+function link(i,v,n){
+ const a=el('a');a.href='index.html?'+fields[i]+'='+encodeURIComponent(v)
+ a.title=v+' · '+n+' 条';a.setAttribute('aria-label',a.title);return a
+}
+for(const [i,label] of [[1,'活动地区'],[3,'人气主题'],[2,'热门车型']]){
+ const data=sets[i],box=el('div','','rank'),h=el('h2',label),list=el('div','','rows'),btn=el('button'),badge=el('small')
+ h.append(badge);box.append(h,list,btn);document.querySelector('.charts').append(box)
+ function draw(all){
+  list.replaceChildren();list.scrollTop=0
+  badge.textContent=all?'ALL':'TOP '+Math.min(10,data.length)
+  data.slice(0,all?data.length:10).forEach(([v,n],idx)=>{
+   const a=link(i,v,n),track=el('div','','track'),bar=el('div')
+   a.className='row';bar.style.width=(100*n/data[0][1])+'%';track.append(bar)
+   a.append(el('i',String(idx+1).padStart(2,'0')),el('span',v),el('b',n),track);list.append(a)
+  })
+  btn.textContent=all?'收起 ↑':'查看全部 '+data.length+' 项 ↓'
+  btn.setAttribute('aria-expanded',all);btn.onclick=()=>draw(!all)
+ }
+ draw(false)
+}
+const years=sets[3].filter(([v])=>/^赛车未来\d{4}$/.test(v)).sort(([a],[b])=>a.localeCompare(b))
+const peak=Math.max(...years.map(x=>x[1]))
+for(const [v,n] of years){
+ const a=link(3,v,n),bar=el('div');bar.style.height=n/peak*140+'px'
+ a.append(el('b',n),bar,el('span',v.slice(-4)));document.querySelector('.plot').append(a)
+}
+</script></html>
