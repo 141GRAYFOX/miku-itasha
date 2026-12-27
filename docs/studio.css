@@ -122,3 +122,19 @@ section[data-view=list] p{grid-column:1/-1;font-size:13px}
 [data-skin=dark] #ring b{color:#e1f8f4}
 [data-skin=dark] #savedOnly[aria-pressed=true]{background:#56374c}
 [data-skin=dark] .printMenu input[type=checkbox]{accent-color:#59f4cd}
+#poster [hidden]{display:none!important}
+#outputModes{background:#dfeeea;border-radius:11px;display:flex;padding:4px;margin-bottom:14px}
+#poster #outputModes button{background:none;flex:1;font-size:14px;color:#315652}
+#poster #outputModes [aria-pressed=true]{background:#123639;color:#72f9d6}
+#poster #generate,#poster #stopLong{width:100%;background:#55edd1;color:#093631;margin-bottom:8px}
+#poster #stopLong{background:#f2f5f5;color:#123639}
+#longProgress{accent-color:#0ba48b;width:100%;height:9px;margin-bottom:8px}
+#poster.long .settings label{margin:10px 0}
+#poster.long .preview{min-width:0}
+#poster.long #proof{height:auto;max-width:100%}
+#poster.long .settings{min-width:0}
+#poster.long #dimensions{font-weight:650}
+#poster.long #exportStatus{margin-bottom:5px}
+[data-skin=dark] #outputModes{background:#27454a}
+[data-skin=dark] #poster #outputModes button{color:#ebf8f5}
+[data-skin=dark] #poster #outputModes [aria-pressed=true]{background:#61efd2;color:#0e3434}

@@ -2,6 +2,7 @@
 const modal=$('#poster'),proof=$('#proof'),cols=$('#columns'),fit=$('#fit'),info=$('#info')
 const status=$('#exportStatus'),one=$('#onePage'),all=$('#allPages'),prev=$('#backPage'),next=$('#forwardPage')
 let records=[],page=0,total=0,token=0,blob=null,heading='',files=null
+const continuous=longExport({download,source:()=>({records,heading,files}),back:()=>{page=0;preview()},clear:()=>{++token;release()}})
 const size=()=>+cols.value*4
 const pad=n=>String(n).padStart(3,'0')
 function download(file,name){
@@ -91,6 +92,7 @@ function controls(busy){
  one.disabled=busy||!blob;all.disabled=busy||!blob;all.hidden=total<=1
 }
 async function preview(){
+ if(continuous.active)return continuous.preview()
  const job=++token
  total=Math.ceil(records.length/size())
  $('#pageNo').textContent='第 '+(page+1)+' / '+total+' 页'
@@ -111,13 +113,13 @@ function start(){
  page=0;cols.value=records.length<=4?'2':records.length<=9?'3':'4'
  heading=[ownerCar?.[0],tag,only?'我的收藏':'',province,groupLabel,a.value,t.value,exact,q.value.trim(),...fieldLabels].filter(Boolean).join(' · ')||'全部收录'
  $('#conditions').textContent=heading
- modal.showModal();modal.scrollTop=0
+ continuous.reset();modal.showModal();modal.scrollTop=0
  if(location.protocol==='file:'&&!files){
   $('#working').textContent='离线导出需要选择解压后的 hd 文件夹'
-  controls(true)
+  controls(true);continuous.lock(true)
   const input=document.createElement('input');input.type='file';input.webkitdirectory=true
   status.replaceChildren(input)
-  input.onchange=()=>{files=new Map([...input.files].map(f=>[f.name,f]));preview()}
+  input.onchange=()=>{continuous.lock(false);files=new Map([...input.files].map(f=>[f.name,f]));preview()}
   return
  }
  preview()
@@ -128,11 +130,12 @@ $('#exportGrid').onclick=()=>{
  if(records.length)start()
 }
 $('#quitPoster').onclick=()=>modal.close()
-modal.onclose=()=>{token++;release();controls(false);status.replaceChildren()}
+modal.onclose=()=>{continuous.reset();token++;release();controls(false);status.replaceChildren()}
 cols.onchange=()=>{page=0;preview()};fit.onchange=info.onchange=preview
 prev.onclick=()=>{page--;preview()};next.onclick=()=>{page++;preview()}
 one.onclick=()=>download(blob,pad(page+1)+'.jpg')
 all.onclick=async()=>{
+ continuous.lock(true)
  const job=++token,archive={}
  controls(true)
  try{
@@ -147,6 +150,6 @@ all.onclick=async()=>{
   download(new Blob([fflate.zipSync(archive,{level:0})],{type:'application/zip'}),records.length+'辆.zip')
   status.textContent='已生成 '+total+' 张拼图，已请求下载。'
  }catch(e){if(job===token)status.textContent=e.message}
- finally{if(job===token)controls(false)}
+ finally{if(job===token){controls(false);continuous.lock(false)}}
 }
 })()
