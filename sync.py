@@ -60,6 +60,18 @@ with sync_playwright() as p:
   page.evaluate("s=>document.querySelector('[class*=hide-origin-scrollbar]').scrollTop=s",pos+1650)
  else:raise RuntimeError("Scroll failed")
  page.wait_for_timeout(2500)
+ # Lazy images may not have finished loading when the viewport moved.
+ pending=[(k,src) for k,(_,src) in images.items() if k not in known and src not in photos]
+ print('Images, new images, pending:',len(images),len(set(images)-known.keys()),len(pending),flush=True)
+ for k,src in pending:
+  if not re.match(r'https://docimg[0-9]+[.]docs[.]qq[.]com/image/',src):
+   print('Missing public image source',k,src.split(':')[0][:10])
+   continue
+  for attempt in range(2):
+   if src in photos:break
+   page.evaluate("""async src=>{const img=new Image();img.src=src;
+    await Promise.race([img.decode().catch(()=>null),new Promise(resolve=>setTimeout(resolve,12000))])}""",src)
+   page.wait_for_timeout(500)
 from catalog import parse,write
 import hashlib
 lines=[]
@@ -70,7 +82,7 @@ for y,t in sorted(list(rows.items())+[(y,'@'+key) for key,(y,src) in images.item
   if key in known:file=known[key]
   else:
    src=images[key][1]
-   if src not in photos:raise RuntimeError('New photo unavailable')
+   if src not in photos:raise RuntimeError('New photo unavailable: '+key)
    file='img/'+hashlib.sha256(photos[src]).hexdigest()[:24]+'.webp'
    Path('docs',file).write_bytes(photos[src])
   lines.append('@'+file)
