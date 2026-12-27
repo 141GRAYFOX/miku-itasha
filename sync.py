@@ -1,6 +1,6 @@
 import os,json,re
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,TimeoutError
 url="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ"
 with sync_playwright() as p:
  b=p.chromium.launch(channel="msedge" if os.name=="nt" else None)
@@ -23,7 +23,19 @@ with sync_playwright() as p:
  page.add_init_script('window.knownImages='+json.dumps(list(known))+""";new MutationObserver(()=>{for(let el of document.querySelectorAll('.image-wrapper img[data-lazy-src]'))if(knownImages.includes(el.id))el.removeAttribute('data-lazy-src')}).observe(document,{childList:true,subtree:true})""")
  page.goto(url,wait_until="domcontentloaded")
  page.wait_for_selector(".image-wrapper")
- page.wait_for_timeout(8000)
+ # The first viewport can temporarily report the end of the whole document.
+ # Wait for the estimated height of the existing 807-image catalog before scanning.
+ for attempt in range(2):
+  try:
+   page.wait_for_function("""()=>{const el=document.querySelector('[class*=hide-origin-scrollbar]');
+    return el && el.scrollHeight>320000}""",timeout=90000)
+   break
+  except TimeoutError:
+   if attempt:raise
+   page.reload(wait_until="domcontentloaded")
+ page.evaluate("document.querySelector('[class*=hide-origin-scrollbar]').scrollTop=0")
+ page.wait_for_timeout(2500)
+ print('Loaded document height:',page.evaluate("document.querySelector('[class*=hide-origin-scrollbar]').scrollHeight"),flush=True)
  rows={}
  images={}
  for i in range(750):
@@ -40,7 +52,11 @@ with sync_playwright() as p:
     key,src=t[1:].split('|',1)
     if key not in images or src.startswith('https://'):images[key]=(y,src)
    elif t:rows[y]=t
-  if pos>=end-1:break
+  if pos>=end-1:
+   page.wait_for_timeout(1800)
+   if page.evaluate("""()=>{const el=document.querySelector('[class*=hide-origin-scrollbar]');
+    return el.scrollTop>=el.scrollHeight-el.clientHeight-1}"""):break
+   continue
   page.evaluate("s=>document.querySelector('[class*=hide-origin-scrollbar]').scrollTop=s",pos+1650)
  else:raise RuntimeError("Scroll failed")
  page.wait_for_timeout(2500)
