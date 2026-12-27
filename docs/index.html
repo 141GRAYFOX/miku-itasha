@@ -1,6 +1,7 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>葱痛研 · 痛车图鉴</title>
-<link rel=stylesheet href="layout.css?v=1.3.0">
-<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><span class="version">v1.3.0</span></b><div class="tabs"><a href="index.html" aria-current="page">痛车图鉴</a><a href="stats.html">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
+<link rel=preload as=font href="manrope.woff2" type="font/woff2" crossorigin>
+<link rel=stylesheet href="layout.css?v=1.4.0">
+<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><span class="version">v1.4.0</span></b><div class="tabs"><a href="index.html" aria-current="page">痛车图鉴</a><a href="stats.html">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
 <main><form role="search">
 <label><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input id=q aria-label="搜索昵称、车型、地区或主题" placeholder="搜索昵称、车型、地区或主题" type=search autocomplete=off><kbd aria-hidden="true">/</kbd></label>
 <button type=button class=pick id=area aria-expanded=false aria-controls=picker aria-haspopup=listbox><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>全部地区</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -99,12 +100,37 @@ $('#total').textContent=cars.length+' 条收录';$('#stamp').textContent='数据
 document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.isComposing&&!d.open&&!e.target.matches('input,select')){e.preventDefault();q.focus()}
 })
+const cards=new Map()
+const normalizeText=v=>v.toLowerCase().replace(/\s+/g,' ')
+const searchText=cars.map(c=>normalizeText(c.slice(0,4).join(' ')))
+let lastIds=''
 function render(){
  syncQuery();chip.hidden=!exact;chip.textContent='车型 · '+exact+'　×'
- for(const el of [a,t])el.classList.toggle('active',!!el.value);grid.replaceChildren();let n=0;cars.forEach(([name,city,model,theme,img,id],i)=>{
-if(exact&&model!==exact||a.value&&a.value!==city||t.value&&t.value!==theme||!q.value.trim().toLowerCase().split(/\s+/).every(v=>[name,city,model,theme].join(' ').toLowerCase().includes(v)))return
-n++;let card=node('article',''),pic=new Image(),box=node('aside',''),line=node('div','');line.className='line';pic.loading='lazy';pic.src=img;pic.alt=model;line.append(node('b',city),node('mark',theme));box.append(node('h2',model),node('p',name),line);card.append(pic,node('small','NO. '+String(i+1).padStart(3,'0')),box);if(cars[i][6])box.append(node('p',cars[i][6]));card.tabIndex=0;card.onclick=()=>location.hash=id;card.onkeydown=e=>{if(e.key==='Enter')card.click()};grid.append(card)})
+ for(const el of [a,t])el.classList.toggle('active',!!el.value);const words=normalizeText(q.value.trim()).split(' ')
+ const results=[]
+ cars.forEach(([name,city,model,theme,img,id],i)=>{
+if(exact&&model!==exact||a.value&&a.value!==city||t.value&&t.value!==theme||!words.every(v=>searchText[i].includes(v)))return
+results.push(id)
+if(cards.has(id))return
+let card=node('article',''),pic=new Image(),box=node('aside',''),line=node('div','');line.className='line';pic.loading='lazy';pic.decoding='async';pic.src=img;pic.alt=model;line.append(node('b',city),node('mark',theme));box.append(node('h2',model),node('p',name),line);card.append(pic,node('small','NO. '+String(i+1).padStart(3,'0')),box);if(cars[i][6])box.append(node('p',cars[i][6]));card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-haspopup','dialog');card.onclick=()=>location.hash=id;card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}};cards.set(id,card)})
+const n=results.length,ids=results.join(',')
+if(ids!==lastIds){
+ const keep=new Set(results)
+ for(const id of lastIds.split(','))if(id&&!keep.has(id))cards.get(id)?.remove()
+ let next=grid.firstElementChild
+ for(const id of results){
+  const card=cards.get(id)
+  if(card===next)next=next.nextElementSibling
+  else grid.insertBefore(card,next)
+ }
+ lastIds=ids
+}
 $('#count').textContent=n?'找到 '+n+' 条记录':'没有匹配车辆，请调整筛选条件'}
-function detail(){let c=cars.find(x=>x[5]===location.hash.slice(1));if(!c){d.close();return}let [name,city,model,theme,img]=c,pic=new Image(),box=node('aside','');pic.src=img;pic.alt=model;box.append(node('h2',model),node('p','车友　'+name),node('p','活动地区　'+city),node('p','痛车主题　'+theme));$('dialog div').replaceChildren(pic,box);if(c[6])box.append(node('p','备注　'+c[6]));for(let src of c[7].slice(1)){let p=new Image();p.src=src;$('dialog div').append(p)};d.showModal()}
-$('form').oninput=render;$('form').onsubmit=e=>e.preventDefault();$('form').onreset=()=>{closePicker();exact=a.value=t.value='';a.querySelector('span').textContent='全部地区';t.querySelector('span').textContent='全部主题';setTimeout(render)};$('dialog button').onclick=()=>d.close();d.onclose=()=>history.replaceState(null,'',location.href.split('#')[0]);onhashchange=detail;render();detail()
+function detail(){let c=cars.find(x=>x[5]===location.hash.slice(1));if(!c){d.close();return}let [name,city,model,theme,img]=c,pic=new Image(),box=node('aside','');pic.src=img;pic.alt=model;box.append(node('h2',model),node('p','车友　'+name),node('p','活动地区　'+city),node('p','痛车主题　'+theme));$('dialog div').replaceChildren(pic,box);if(c[6])box.append(node('p','备注　'+c[6]));for(let src of c[7].slice(1)){let p=new Image();p.src=src;$('dialog div').append(p)};d.setAttribute('aria-label',model+' · '+name);d.showModal();d.scrollTop=0}
+let frame
+function queueSearch(e){
+ if(e.isComposing)return
+ cancelAnimationFrame(frame);frame=requestAnimationFrame(render)
+}
+q.oninput=queueSearch;q.oncompositionend=queueSearch;$('form').onsubmit=e=>e.preventDefault();$('form').onreset=()=>{closePicker();exact=a.value=t.value='';a.querySelector('span').textContent='全部地区';t.querySelector('span').textContent='全部主题';setTimeout(render)};$('dialog button').onclick=()=>d.close();d.onclose=()=>history.replaceState(null,'',location.href.split('#')[0]);onhashchange=detail;render();detail()
 </script></html>
