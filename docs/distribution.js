@@ -73,11 +73,94 @@ function drawRegions(all){
  regionList.scrollTop=0
 }
 drawRegions(false)
-const zoomMap=document.querySelector('#mapZoom'),viewport=document.querySelector('.viewport')
-zoomMap.onclick=()=>{
- const on=viewport.classList.toggle('magnified')
- zoomMap.setAttribute('aria-pressed',on)
- zoomMap.textContent=on?'－ 还原地图':'＋ 放大地图'
- viewport.scrollTop=(viewport.scrollHeight-viewport.clientHeight)*.38
- viewport.scrollLeft=(viewport.scrollWidth-viewport.clientWidth)*.65
+const viewport=document.querySelector('.viewport')
+const zoomIn=document.querySelector('#zoomIn'),zoomOut=document.querySelector('#zoomOut'),home=document.querySelector('#mapHome')
+const fingers=new Map()
+let x=0,y=0,zoom=1,drag=false,blockClick=false,origin
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
+function applyView(){
+ const w=viewport.clientWidth,h=viewport.clientHeight
+ const halfWidth=Math.min(w,h*792/750)*zoom/2
+ const halfHeight=Math.min(h,w*750/792)*zoom/2
+ x=clamp(x,w*.25-halfWidth-w*zoom/2,w*.75+halfWidth-w*zoom/2)
+ y=clamp(y,h*.25-halfHeight-h*zoom/2,h*.75+halfHeight-h*zoom/2)
+ svg.style.transform='translate('+x+'px,'+y+'px) scale('+zoom+')'
+ home.textContent=Math.round(zoom*100)+'%'
+ zoomIn.disabled=zoom>=8;zoomOut.disabled=zoom<=.6
+ viewport.classList.toggle('moved',zoom!==1||x!==0||y!==0)
 }
+function changeZoom(value,cx=viewport.clientWidth/2,cy=viewport.clientHeight/2){
+ const next=clamp(value,.6,8)
+ x=cx-(cx-x)*next/zoom;y=cy-(cy-y)*next/zoom
+ zoom=next;applyView()
+}
+function restore(){zoom=1;x=y=0;applyView()}
+home.onclick=document.querySelector('#mapReset').onclick=restore
+zoomIn.onclick=()=>changeZoom(zoom*1.3)
+zoomOut.onclick=()=>changeZoom(zoom/1.3)
+viewport.addEventListener('wheel',e=>{
+ e.preventDefault()
+ const r=viewport.getBoundingClientRect()
+ const amount=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?r.height:1)
+ changeZoom(zoom*Math.exp(-clamp(amount,-250,250)*(e.ctrlKey ? .007 : .002)),e.clientX-r.left,e.clientY-r.top)
+},{passive:false})
+function center(){
+ const [a,b]=fingers.values(),r=viewport.getBoundingClientRect()
+ return {x:(b?(a.x+b.x)/2:a.x)-r.left,y:(b?(a.y+b.y)/2:a.y)-r.top,
+ distance:b?Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)):0}
+}
+viewport.addEventListener('pointerdown',e=>{
+ if(e.button!==0||fingers.size>=2)return
+ if(!fingers.size){drag=false;blockClick=false}
+ fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ origin=center()
+ if(fingers.size===2){drag=true;blockClick=true}
+})
+viewport.addEventListener('pointermove',e=>{
+ if(!fingers.has(e.pointerId))return
+ fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ const p=center(),dx=p.x-origin.x,dy=p.y-origin.y
+ if(!drag&&Math.hypot(dx,dy)<5)return
+ drag=true;blockClick=true
+ viewport.classList.add('panning')
+ if(!viewport.hasPointerCapture(e.pointerId))viewport.setPointerCapture(e.pointerId)
+ x+=dx;y+=dy
+ if(p.distance&&origin.distance)changeZoom(zoom*p.distance/origin.distance,p.x,p.y)
+ else applyView()
+ origin=p
+})
+// Mobile browsers can suppress the first synthetic click after a pinch.
+viewport.addEventListener('pointerup',e=>{
+ if(e.pointerType!=='touch'||drag||fingers.size!==1||!fingers.has(e.pointerId))return
+ const link=e.target.closest('a[href]')
+ if(!link||Math.hypot(e.clientX-origin.x-viewport.getBoundingClientRect().left,e.clientY-origin.y-viewport.getBoundingClientRect().top)>6)return
+ blockClick=true
+ location.assign(link.getAttribute('href'))
+})
+function releasePointer(e){
+ if(!fingers.delete(e.pointerId))return
+ if(fingers.size)origin=center()
+ else{drag=false;viewport.classList.remove('panning')}
+}
+for(const type of ['pointerup','pointercancel'])window.addEventListener(type,releasePointer)
+viewport.addEventListener('pointerleave',e=>{if(!viewport.hasPointerCapture(e.pointerId))releasePointer(e)})
+viewport.addEventListener('dragstart',e=>e.preventDefault())
+viewport.addEventListener('click',e=>{
+ if(blockClick&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation()}
+},true)
+viewport.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return
+ switch(e.key){
+ case '+':case '=':zoomIn.click();break
+ case '-':zoomOut.click();break
+ case '0':restore();break
+ case 'ArrowUp':y+=45;break
+ case 'ArrowDown':y-=45;break
+ case 'ArrowLeft':x+=45;break
+ case 'ArrowRight':x-=45;break
+ default:return
+ }
+ e.preventDefault();applyView()
+})
+new ResizeObserver(restore).observe(viewport)
+restore()
