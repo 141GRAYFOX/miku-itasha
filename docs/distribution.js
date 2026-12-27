@@ -1,8 +1,10 @@
 const byRegion=new Map()
 for(const c of cars){
- const v=region(c[1]);byRegion.set(v,(byRegion.get(v)||0)+1)
+ for(const v of regionListFor(c[1]))byRegion.set(v,(byRegion.get(v)||0)+1)
 }
 const ranked=[...byRegion].sort((a,b)=>b[1]-a[1])
+const regionTotal=ranked.reduce((sum,row)=>sum+row[1],0)
+document.querySelector('#regionBase').textContent='按 '+regionTotal+' 次地区收录计算，同一辆车在同一省级地区只计一次。'
 const svg=document.querySelector('#map'),ns=svg.namespaceURI
 const regionLink=v=>'index.html?region='+encodeURIComponent(v)
 const levels=['#183b44','#215864','#23787d','#219c93','#25cdb1','#74ffe1']
@@ -44,13 +46,13 @@ svg.append(...labels);preview(ranked[0][0])
 const palette=['#00ac97','#5686ef','#f45c95','#ffb458','#905ddb','#4aabbf','#a9c7c5']
 let start=0
 const slices=ranked.slice(0,6).map(([,n],i)=>{
- const end=start+n/cars.length*100
+ const end=start+n/regionTotal*100
  const gradient=palette[i]+' '+start+'% '+end+'%';start=end;return gradient
 })
 slices.push(palette[6]+' '+start+'% 100%')
 const ring=document.querySelector('#ring')
 ring.style.background='conic-gradient('+slices.join(',')+')'
-ring.querySelector('b').textContent=(100*ranked.slice(0,3).reduce((n,v)=>n+v[1],0)/cars.length).toFixed(1)+'%'
+ring.querySelector('b').textContent=(100*ranked.slice(0,3).reduce((n,v)=>n+v[1],0)/regionTotal).toFixed(1)+'%'
 const regionList=document.querySelector('#provinces'),more=document.querySelector('#more')
 function drawRegions(all){
  regionList.replaceChildren()
@@ -58,13 +60,13 @@ function drawRegions(all){
   if(!all&&i>=6)continue
   const row=el('a'),dot=el('i');row.href=regionLink(v)
   dot.style.background=palette[Math.min(6,i)]
-  row.append(dot,el('span',v),el('b',n),el('span',(100*n/cars.length).toFixed(1)+'%'))
+  row.append(dot,el('span',v),el('b',n),el('span',(100*n/regionTotal).toFixed(1)+'%'))
   row.onmouseenter=row.onfocus=()=>preview(v);regionList.append(row)
  }
  if(!all&&ranked.length>6){
   const rest=ranked.slice(6).reduce((n,item)=>n+item[1],0)
   const row=el('button'),dot=el('i');dot.style.background=palette[6]
-  row.append(dot,el('span','其余地区'),el('b',rest),el('span',(100*rest/cars.length).toFixed(1)+'%'))
+  row.append(dot,el('span','其余地区'),el('b',rest),el('span',(100*rest/regionTotal).toFixed(1)+'%'))
   row.onclick=()=>{drawRegions(true);regionList.scrollTop=6*41}
   regionList.append(row)
  }
