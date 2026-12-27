@@ -24,18 +24,111 @@ kbd{border:1px solid #d5e1df;border-bottom-width:2px;background:white;padding:2p
 @media(max-width:850px){form{grid-template-columns:1fr 1fr auto}form label:first-child{grid-column:1/-1}kbd{display:none}form input{font-size:16px}}
 @media(max-width:540px){form{padding:7px;gap:6px;margin:16px 0}form label,form button{height:45px;padding:0 9px;font-size:14px;gap:7px}select{padding:0 23px 0 32px!important}form button span{display:none}form button{width:44px}#stamp{font-size:11px}nav a{font-size:13px}}
 @media(max-width:375px){form label:not(:first-child) svg:first-child{visibility:hidden}select{padding-left:8px!important}}
+
+main{position:relative}
+form .pick{background:#f2f6f5;color:#143336;font-weight:400;box-shadow:inset 0 0 0 1px #e6eeec}
+form .pick svg{color:#078573}
+form .pick span{flex:1;display:block;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+form .pick:hover,form .pick.active{background:#d8faf1}
+form .pick[aria-expanded=true]{box-shadow:0 0 0 2px #0bb69b}
+.pick[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+#picker{position:absolute;z-index:5;right:0;width:min(100%,380px);padding:14px;background:white;border:1px solid #d4e5e1;border-radius:16px;box-shadow:0 14px 46px #0d393333}
+.lookup{display:flex;gap:8px}
+#find{padding:10px 12px;border:1px solid #9dcfc6;background:#f5faf9;color:#143336;font:inherit;font-size:16px;min-width:0;border-radius:9px;outline-color:#09b397}
+#clear{padding:8px;color:#006b5d;background:#e2faf4}
+#summary{font-size:12px;color:#56736f;margin:14px 5px 7px}
+#choices{max-height:min(330px,40dvh);overflow:auto;overscroll-behavior:contain;scrollbar-color:#9ec8c1 transparent;scrollbar-width:thin}
+#choices>div{display:flex;align-items:center;gap:8px;cursor:pointer;padding:11px 10px;border-radius:8px;overflow-wrap:anywhere}
+#choices span{margin-left:auto;font:600 13px monospace;color:#54716c}
+#choices [aria-selected=true]{color:#007464;font-weight:bold}
+#choices [aria-selected=true]:before{content:"✓"}
+#choices .cursor,#choices>div:hover{background:#e2faf4}
+@media(max-width:540px){form .pick{width:100%;gap:5px}form .pick span{display:block}}
+@media(max-width:375px){form .pick svg:first-child{display:none}}
 </style>
-<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><span class="version">v1.1.0</span></b><a href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
+<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><span class="version">v1.2.0</span></b><a href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
 <main><form role="search">
 <label><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input id=q aria-label="搜索昵称、车型、地区或主题" placeholder="搜索昵称、车型、地区或主题" type=search autocomplete=off><kbd aria-hidden="true">/</kbd></label>
-<label><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><select id=area aria-label=地区><option value="">全部地区</option></select><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></label>
-<label><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg><select id=theme aria-label=主题><option value="">全部主题</option></select><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></label>
+<button type=button class=pick id=area aria-expanded=false aria-controls=picker aria-haspopup=listbox><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>全部地区</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<button type=button class=pick id=theme aria-expanded=false aria-controls=picker aria-haspopup=listbox><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h10l9 9-10 10-9-9zM8 8h.2"/></svg><span>全部主题</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
 <button type=reset aria-label="重置搜索和筛选" title="重置搜索和筛选"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span>重置</span></button>
-</form><div class=line><b id=count aria-live=polite></b><span id=stamp></span></div><section></section></main><dialog><button aria-label=关闭>✕</button><div></div></dialog>
+</form>
+<div id=picker hidden>
+<div class=lookup><input type=search id=find autocomplete=off role=combobox aria-autocomplete=list aria-expanded=true aria-controls=choices><button id=clear>清除</button></div>
+<div id=summary aria-live=polite></div><div id=choices role=listbox></div>
+</div><div class=line><b id=count aria-live=polite></b><span id=stamp></span></div><section></section></main><dialog><button aria-label=关闭>✕</button><div></div></dialog>
 <script src=data.js></script><script>
 const $=s=>document.querySelector(s),grid=$('section'),d=$('dialog'),a=$('#area'),t=$('#theme'),q=$('#q')
 function node(tag,txt){let n=document.createElement(tag);n.textContent=txt;return n}
-for(let [el,key] of [[a,1],[t,3]])for(let v of [...new Set(cars.map(c=>c[key]))].sort((x,y)=>x.localeCompare(y,'zh')))el.add(new Option(v,v))
+const panel=$('#picker'),find=$('#find'),choices=$('#choices')
+let current=null,idx=-1,options=[]
+function closePicker(focus=false){
+ if(!current)return
+ current.setAttribute('aria-expanded','false')
+ panel.hidden=true
+ if(focus)current.focus({preventScroll:true})
+ current=null
+}
+function pick(value){
+ current.value=value
+ current.querySelector('span').textContent=value||'全部'+(current===a?'地区':'主题')
+ closePicker(true);render()
+}
+function highlight(i){
+ choices.children[idx]?.classList.remove('cursor')
+ idx=i
+ const row=choices.children[i]
+ if(!row){find.removeAttribute('aria-activedescendant');return}
+ row.classList.add('cursor')
+ find.setAttribute('aria-activedescendant',row.id)
+ if(row.offsetTop<choices.scrollTop)choices.scrollTop=row.offsetTop
+ else if(row.offsetTop+row.offsetHeight>choices.scrollTop+choices.clientHeight)choices.scrollTop=row.offsetTop+row.offsetHeight-choices.clientHeight
+}
+function list(){
+ const key=current===a?1:3,stats=new Map(),term=find.value.trim().toLowerCase()
+ for(const c of cars){
+  if(current!==a&&a.value&&c[1]!==a.value||current!==t&&t.value&&c[3]!==t.value)continue
+  if(!q.value.toLowerCase().trim().split(/\s+/).every(w=>c.slice(0,4).join(' ').toLowerCase().includes(w)))continue
+  stats.set(c[key],(stats.get(c[key])||0)+1)
+ }
+ options=[...stats.keys()].filter(v=>v.toLowerCase().includes(term)).sort((x,y)=>stats.get(y)-stats.get(x)||x.localeCompare(y,'zh'))
+ choices.replaceChildren();idx=-1
+ $('#summary').textContent=options.length?'共 '+options.length+' 项 · 按匹配车辆数排序':'没有匹配项，试试其他关键词或清除筛选'
+ options.forEach((v,i)=>{
+  const row=node('div',v);row.id='choice'+i;row.setAttribute('role','option');row.setAttribute('aria-selected',v===current.value)
+  row.append(node('span',stats.get(v)));row.onclick=()=>pick(v);choices.append(row)
+ })
+ choices.scrollTop=0;highlight(term&&options.length?0:-1)
+}
+function place(){
+ if(!current)return
+ const host=$('main').getBoundingClientRect(),r=current.getBoundingClientRect()
+ panel.style.top=(r.bottom-host.top+10)+'px'
+ panel.style.left=Math.max(0,Math.min(host.width-panel.offsetWidth,r.left-host.left))+'px'
+}
+for(const el of [a,t])el.onclick=()=>{
+ if(current===el)return closePicker(true)
+ closePicker();current=el;el.setAttribute('aria-expanded','true')
+ panel.hidden=false;find.value='';find.placeholder=el===a?'搜索地区，如 中山':'搜索主题，如 樱未来'
+ find.setAttribute('aria-label',find.placeholder)
+ choices.setAttribute('aria-label',el===a?'地区':'主题')
+ list();place();find.focus({preventScroll:true})
+ if(panel.getBoundingClientRect().bottom>innerHeight)el.scrollIntoView({block:'start'})
+}
+choices.style.position='relative'
+window.addEventListener('resize',place)
+find.oninput=list
+$('#clear').onclick=()=>pick('')
+find.onkeydown=e=>{
+ if(e.isComposing)return
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+ e.preventDefault();if(options.length)highlight(idx<0?(e.key==='ArrowDown'?0:options.length-1):(idx+(e.key==='ArrowDown'?1:-1)+options.length)%options.length)
+ }else if(e.key==='Enter'&&idx>=0){e.preventDefault();pick(options[idx])}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current&&!e.isComposing){e.preventDefault();closePicker(true)}})
+for(const event of ['pointerdown','focusin'])document.addEventListener(event,e=>{
+ if(current&&!panel.contains(e.target)&&!current.contains(e.target))closePicker()
+})
 $('#total').textContent=cars.length+' 条收录';$('#stamp').textContent='数据快照 '+date
 document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.isComposing&&!d.open&&!e.target.matches('input,select')){e.preventDefault();q.focus()}
@@ -45,5 +138,5 @@ if(a.value&&a.value!==city||t.value&&t.value!==theme||!q.value.trim().toLowerCas
 n++;let card=node('article',''),pic=new Image(),box=node('aside',''),line=node('div','');line.className='line';pic.loading='lazy';pic.src=img;pic.alt=model;line.append(node('b',city),node('mark',theme));box.append(node('h2',model),node('p',name),line);card.append(pic,node('small','NO. '+String(i+1).padStart(3,'0')),box);if(cars[i][6])box.append(node('p',cars[i][6]));card.tabIndex=0;card.onclick=()=>location.hash=id;card.onkeydown=e=>{if(e.key==='Enter')card.click()};grid.append(card)})
 $('#count').textContent=n?'找到 '+n+' 条记录':'没有匹配车辆，请调整筛选条件'}
 function detail(){let c=cars.find(x=>x[5]===location.hash.slice(1));if(!c){d.close();return}let [name,city,model,theme,img]=c,pic=new Image(),box=node('aside','');pic.src=img;pic.alt=model;box.append(node('h2',model),node('p','车友　'+name),node('p','活动地区　'+city),node('p','痛车主题　'+theme));$('dialog div').replaceChildren(pic,box);if(c[6])box.append(node('p','备注　'+c[6]));for(let src of c[7].slice(1)){let p=new Image();p.src=src;$('dialog div').append(p)};d.showModal()}
-$('form').oninput=render;$('form').onsubmit=e=>e.preventDefault();$('form').onreset=()=>setTimeout(render);$('dialog button').onclick=()=>d.close();d.onclose=()=>history.replaceState(null,'',location.href.split('#')[0]);onhashchange=detail;render();detail()
+$('form').oninput=render;$('form').onsubmit=e=>e.preventDefault();$('form').onreset=()=>{closePicker();a.value=t.value='';a.querySelector('span').textContent='全部地区';t.querySelector('span').textContent='全部主题';setTimeout(render)};$('dialog button').onclick=()=>d.close();d.onclose=()=>history.replaceState(null,'',location.href.split('#')[0]);onhashchange=detail;render();detail()
 </script></html>
