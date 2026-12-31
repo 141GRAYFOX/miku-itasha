@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>同步管理 · 葱痛研</title>
+<title>收录更新日志 · 葱痛研</title>
 <link rel="stylesheet" href="layout.css?v=1.9.0">
 <style>
 main{max-width:690px;margin:clamp(20px,6vh,74px) auto}
@@ -21,21 +21,75 @@ li::marker{color:#007868;font-weight:800}
 .action{display:block;text-align:center;background:#153638;color:#70ffdc;border-radius:10px;font-weight:bold;padding:14px;margin:22px 0 14px}
 .action:hover{background:#23504c}
 .content p{font-size:14px}
+#syncLog article{border:1px solid #dce7e5;border-radius:12px;padding:16px;margin:12px 0;color:#153638;background:#f9fcfb}
+#syncLog h3{margin:0 0 6px;font-size:17px}#syncLog .counts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#syncLog .counts span{font-size:13px;background:#e3f0ed;border-radius:7px;padding:5px 8px}
+#syncLog details{margin:10px 0}#syncLog li{font-size:13px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:700}
+#logStatus{color:#30635f}
 </style>
 <main>
 <a class="back" href="index.html">← 返回图鉴</a>
 <div class="panel">
-<div class="hero"><small><em></em>　ITASHA / SYNC</small><h1>同步管理</h1><p>从腾讯文档更新图鉴与统计页。仅 GitHub 账号 141GRAYFOX 可执行。</p></div>
+<div class="hero"><small><em></em>　ITASHA / SYNC</small><h1>收录更新日志</h1><p>仅记录已发布图鉴的同步构建，时间为北京时间。</p></div>
 <div class="content">
 <a id="result" href="https://github.com/141GRAYFOX/miku-itasha/actions/workflows/gallery.yml" target="_blank" rel="noopener"><b>查看最近同步记录 ↗</b><span>北京时间每天 08:23、20:23 计划同步</span></a>
-<h2>手动同步</h2>
+<h2>已发布的同步日志</h2>
+<p id="logStatus" role="status">正在读取公开日志…</p><section id="syncLog" aria-label="历史同步记录"></section>
+<p>日志只显示公开车辆编号和变更类别，不保留历史资料原值或联系方式。图片数为清单核验通过的标准图与高清图文件；同路径图片内容变化不单列为车辆变更。最多保留最近 30 次发布，每类列出前 30 条详情。失败或未发布任务见上方 GitHub Actions。</p>
+<details><summary>站长手动同步说明</summary>
 <ol><li>前往 GitHub，用 <b>141GRAYFOX</b> 登录。</li><li>点击 <b>Run workflow</b>，保留 <b>main</b> 分支，再点绿色的 <b>Run workflow</b> 确认。</li><li>等待任务显示绿色对勾后刷新图鉴。同步失败时保留上次发布的页面。</li></ol>
 <p>每次公开网页发布也会先同步原册，并核验正式站既有车辆记录未丢失；如果更新失败，保留上次发布。</p><a class="action" href="https://github.com/141GRAYFOX/miku-itasha/actions/workflows/gallery.yml" target="_blank" rel="noopener">前往 GitHub 确认同步 ↗</a>
-<p>此页只显示公开运行记录。打开页面不会触发同步，也无需在这里输入密码或令牌。</p>
+<p>打开页面不会触发同步，也无需在这里输入密码或令牌。</p></details>
 </div></div>
 </main>
 <script>
 const result=document.querySelector('#result')
+const labels={display:'展示资料',region:'地区',model:'车型',theme:'主题',photo:'图片关联',tag:'标签'}
+const types={added:'新增',modified:'修改',removed:'删除'}
+const eventNames={schedule:'定时',push:'发布',workflow_dispatch:'手动'}
+const el=(tag,txt)=>{const node=document.createElement(tag);if(txt!==undefined)node.textContent=txt;return node}
+async function loadLog(){
+ const status=document.querySelector('#logStatus'),target=document.querySelector('#syncLog')
+ try{
+  const res=await fetch('sync-log.json',{cache:'no-store',credentials:'omit'})
+  if(res.status===404){status.textContent='尚无公开历史日志，首次成功发布后将自动记录。';return}
+  if(!res.ok)throw new Error('load')
+  const raw=await res.json()
+  if(raw.schema!==1||!Array.isArray(raw.entries)||raw.entries.length>30)throw new Error('format')
+  if(!raw.entries.length){status.textContent='尚无公开历史日志。';return}
+  const output=document.createDocumentFragment()
+  for(const x of raw.entries){
+   if(!/^\d{1,20}$/.test(x.run)||!/^\d{4}-\d{2}-\d{2}T/.test(x.builtAt)||!eventNames[x.event])throw new Error('record')
+   for(const k of ['total','added','modified','removed','standard','hd'])if(!Number.isSafeInteger(x[k])||x[k]<0)throw new Error('count')
+   const card=el('article'),h=el('h3',x.builtAt.slice(0,19).replace('T',' ')+' · '+eventNames[x.event]+'同步')
+   const meta=el('p','图鉴日期 '+String(x.catalogDate).slice(0,10)+' · 共 '+x.total+' 台')
+   const counts=el('div');counts.className='counts'
+   for(const k of Object.keys(types))counts.append(el('span',types[k]+' '+x[k]))
+   card.append(h,meta,counts,el('p','图片清单核验通过：标准图 '+x.standard+' 张 / 高清图 '+x.hd+' 张'))
+   for(const k of Object.keys(types)){
+    const items=x.details?.[k];if(!Array.isArray(items)||items.length>30)throw new Error('details')
+    if(!items.length)continue
+    const d=el('details'),list=el('ul');d.append(el('summary',types[k]+' '+x[k]+' 台 · 查看部分编号'))
+    for(const item of items){
+     if(!/^[a-f0-9]{14}$/.test(item.id))continue
+     const li=el('li'),a=el(k==='removed'?'span':'a',item.id)
+     if(k!=='removed')a.href='index.html#'+item.id
+     li.append(a)
+     if(k==='modified'&&Array.isArray(item.fields))li.append(document.createTextNode(' · '+item.fields.map(f=>labels[f]).filter(Boolean).join('、')))
+     list.append(li)
+    }
+    d.append(list)
+    if(x[k]>items.length)d.append(el('p','另有 '+(x[k]-items.length)+' 条未展开'))
+    card.append(d)
+   }
+   const run=el('a','查看构建任务 ↗');run.href='https://github.com/141GRAYFOX/miku-itasha/actions/runs/'+x.run;run.target='_blank';run.rel='noopener';card.append(run)
+   output.append(card)
+  }
+  target.replaceChildren(output)
+  status.textContent='最近 '+raw.entries.length+' 次已发布构建；'+(raw.entries.length<30?'更早的未记录历史不补造。':'历史按数量滚动保留。')
+ }catch{status.textContent='暂时无法读取已发布日志，请刷新或查看 GitHub Actions。'}
+}
+loadLog()
 async function refresh(){
  try{
   const response=await fetch('https://api.github.com/repos/141GRAYFOX/miku-itasha/actions/workflows/gallery.yml/runs?per_page=30',{credentials:'omit',cache:'no-store'})

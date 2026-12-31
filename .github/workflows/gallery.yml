@@ -44,6 +44,8 @@ jobs:
         run: python build_media_manifest.py
       - name: Refuse stale or incomplete live catalog
         run: python verify_no_regression.py
+      - name: Build verified public sync log
+        run: python build_sync_log.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
