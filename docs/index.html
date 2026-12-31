@@ -1,9 +1,9 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script src="skin.js?v=2.1.0"></script><title>葱痛研 · 痛车图鉴</title>
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script src="skin.js?v=2.2.0"></script><title>葱痛研 · 痛车图鉴</title>
 <link rel=preload as=font href="manrope.woff2" type="font/woff2" crossorigin>
-<link rel=stylesheet href="layout.css?v=2.1.0">
-<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><a class="version" href="sync.html" title="同步管理 · 仅站长可执行" aria-label="v2.1.0 同步管理">v2.1.0</a></b><div class="tabs"><a href="index.html" aria-current="page">痛车图鉴</a><a href="stats.html">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a><button id=skin aria-label="切换显示模式"></button><span id=skinLabel role=status></span></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
-<link rel=stylesheet href="edition.css?v=2.1.0"><script src="region.js?v=2.1.0"></script>
-<link rel=stylesheet href="studio.css?v=2.1.0"><main><div id=garage hidden><div id=garageInitial></div><div><small>OWNER GARAGE　 /　 车主主页</small><h2 id=garageName></h2><div id=garageMeta></div><p>按原册相同昵称和活动地区归组，包含历史车辆。</p></div><div class=garageLinks><button id=garageCopy>复制主页链接</button><a href="index.html">全部车辆 ↗</a></div></div>
+<link rel=stylesheet href="layout.css?v=2.2.0">
+<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><a class="version" href="sync.html" title="同步管理 · 仅站长可执行" aria-label="v2.2.0 同步管理">v2.2.0</a></b><div class="tabs"><a href="index.html" aria-current="page">痛车图鉴</a><a href="stats.html">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a><button id=skin aria-label="切换显示模式"></button><span id=skinLabel role=status></span></nav><div><small><em></em>　ITASHA DIRECTORY　/　HATSUNE MIKU</small><h1>痛车图鉴 <strong>ITASHA</strong></h1>葱痛研车友名录　 /　 <span id=total></span></div></header>
+<link rel=stylesheet href="edition.css?v=2.2.0"><script src="region.js?v=2.2.0"></script>
+<link rel=stylesheet href="studio.css?v=2.2.0"><main><div id=garage hidden><div id=garageInitial></div><div><small>OWNER GARAGE　 /　 车主主页</small><h2 id=garageName></h2><div id=garageMeta></div><p>按原册相同昵称和活动地区归组，包含历史车辆。</p></div><div class=garageLinks><button id=garageCopy>复制主页链接</button><a href="index.html">全部车辆 ↗</a></div></div>
 <form role="search">
 <label><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input id=q aria-label="搜索昵称、车型、地区或主题" placeholder="搜索昵称、车型、地区或主题" type=search autocomplete=off><kbd aria-hidden="true">/</kbd></label>
 <button type=button class=pick id=area aria-expanded=false aria-controls=picker aria-haspopup=listbox><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>全部地区</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -50,7 +50,7 @@
 <option value="themeCount">主题收录量</option>
 </select></label>
 <button id="sortDir" type="button"></button></div>
-<div class="tools"><span id=stamp></span><button id=savedOnly aria-pressed=false></button><button id=exportGrid aria-haspopup=dialog><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>导出拼图</button></div></div><div id="sortHint"></div><div id=views role=group aria-label="浏览方式"><button data-view=cards>标准卡片</button><button data-view=fall>瀑布流</button><button data-view=wall>图片墙</button><button data-view=list>紧凑列表</button></div><section></section></main><dialog id=poster aria-labelledby=posterTitle>
+<div class="tools"><span id=stamp></span><button id=savedOnly aria-pressed=false></button><button id=cacheOpen type=button aria-haspopup=dialog title="图片缓存管理">图片缓存</button><button id=exportGrid aria-haspopup=dialog><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>导出拼图</button></div></div><div id="sortHint"></div><div id=views role=group aria-label="浏览方式"><button data-view=cards>标准卡片</button><button data-view=fall>瀑布流</button><button data-view=wall>图片墙</button><button data-view=list>紧凑列表</button></div><section></section></main><dialog id=poster aria-labelledby=posterTitle>
 <div class=detailTop><h2 id=posterTitle>导出搜索结果</h2><button id=quitPoster aria-label="关闭拼图">✕</button></div>
 <div class=sheet>
 <div class=preview><img id=proof hidden alt="拼图预览，可长按保存"><span id=working></span></div>
@@ -59,11 +59,11 @@
 <b id=scope></b>
 <p id=conditions></p>
 <label id=longCols hidden>每行格数<select id=across><option value="0">自动</option><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option><option>16</option></select></label>
-<div id=longOptions hidden><label>图片来源<select id=quality><option value=standard>标准图</option><option value=large>高清图</option></select></label>
+<div id=longOptions hidden><label>图片来源<select id=quality><option value=standard>缓存优先（未缓存读标准图）</option><option value=large>联网高清图</option></select></label>
 <label><input id=every type=checkbox checked> 包含每辆车的所有照片</label></div>
 <label>每行车辆<select id=columns><option value=2>2 辆</option><option value=3>3 辆</option><option value=4>4 辆</option></select></label>
 <label>照片显示<select id=fit><option value=contain>完整显示</option><option value=cover>居中裁切</option></select></label>
-<label><input type=checkbox checked id=info> 显示车型、昵称、地区和主题</label>
+<label id=pageForceRow><input type=checkbox id=pageForce> 下载未缓存高清图</label><label><input type=checkbox checked id=info> 显示车型、昵称、地区和主题</label>
 <div class=pager><button id=backPage aria-label="上一页">←</button><span id=pageNo></span><button id=forwardPage aria-label="下一页">→</button></div>
 <button id=onePage>下载当前页 JPG</button><button id=allPages>全部下载 ZIP</button>
 <div id=longControls hidden><p id=dimensions></p><progress id=longProgress hidden></progress><button id=generate>生成一张 JPG</button><button id=stopLong hidden>取消生成</button></div>
@@ -82,12 +82,12 @@
 <div class=browse><button id=prev>← 上一辆</button><span id=position></span><button id=next>下一辆 →</button></div>
 </dialog>
 <dialog id=printDialog aria-label="单车分享海报"><div class=detailTop><small>ITASHA　 /　 单车海报</small><button id=exitPrint aria-label="关闭海报">✕</button></div>
-<div class=printBody><div class=canvasBox><img hidden id=printPreview alt="单车海报预览"><span id=printLoad></span></div><div class=printMenu><h2>选择配色</h2><div id=palettes></div>
-<label><input id=fullPic type=checkbox checked> 保留完整照片</label><label><input id=showDriver type=checkbox checked> 显示车友昵称和地区</label>
-<button id=savePrint>下载高清海报</button><p>1440 × 1920 JPG · 支持长按保存。扫码可打开公开车辆详情。</p><input type=file id=offlinePhoto accept="image/*" hidden></div></div></dialog>
-<dialog id=zoom><div id=pan><img alt="" id=full></div><div class=zoomTools><button id=minus aria-label="缩小">−</button><button id=scale>100%</button><button id=plus aria-label="放大">＋</button><button id=exitZoom>关闭</button></div></dialog>
+<div class=printBody><div class=canvasBox><img hidden id=printPreview alt="单车海报预览"><span id=printLoad></span></div><div class=printMenu><div class=printPhotoTools><h2>海报图片 <span id=printCount>1 / 6</span></h2><p>选择同一车辆的图鉴照片，或添加本机图片；点击前移、后移调整海报顺序。</p><div id=printPicks></div><label class=printLocalLabel>添加本机图片<input type=file id=offlinePhoto accept="image/*" multiple></label><small>本机照片仅在浏览器生成海报，不上传（每张最高20 MiB）。</small></div><h2>选择配色</h2><div id=palettes></div>
+<label><input id=printForceHD type=checkbox> 下载未缓存高清图</label><label><input id=fullPic type=checkbox checked> 保留完整照片</label><label><input id=showDriver type=checkbox checked> 显示车友昵称和地区</label>
+<button id=savePrint>下载高清海报</button><p>1440 × 1920 JPG · 支持长按保存。扫码可打开公开车辆详情。</p></div></div></dialog>
+<dialog id=cacheDialog aria-labelledby=cacheTitle><div class=detailTop><h2 id=cacheTitle>图片缓存</h2><button id=cacheClose aria-label="关闭缓存">×</button></div><div class=cachePanel><p id=cacheUsage role=status>正在统计…</p><p>仅在本机浏览器保存已查看的公开图鉴图片。所有页面优先使用缓存中的最高画质，达到容量预留后才清理较久未使用的图片。</p><button id=cacheClear>清除图鉴图片缓存</button><small>不影响车辆资料、收藏和其它网站的数据。</small></div></dialog><dialog id=zoom><div id=pan><img alt="" id=full></div><div class=zoomTools><button id=minus aria-label="缩小">−</button><button id=scale>100%</button><button id=plus aria-label="放大">＋</button><button id=exitZoom>关闭</button></div></dialog>
 
-<script src="data.js?v=2.1.0"></script><script src="groups.js?v=2.1.0"></script><script src="sizes.js?v=2.1.0"></script><script src="topics.js?v=2.1.0"></script><script>
+<script src="data.js?v=2.2.0"></script><script src="groups.js?v=2.2.0"></script><script src="sizes.js?v=2.2.0"></script><script src="topics.js?v=2.2.0"></script><script src="media-cache.js?v=2.2.0"></script><script>
 const $=s=>document.querySelector(s),grid=$('section'),d=$('#profile'),a=$('#area'),t=$('#theme'),q=$('#q')
 function node(tag,txt){let n=document.createElement(tag);n.textContent=txt;return n}
 const panel=$('#picker'),find=$('#find'),choices=$('#choices')
@@ -124,7 +124,7 @@ function display(s,placeholder='未标注'){return /^[-−—–]+$/.test(s)?pla
 function makeCard(c,i){
  const [name,city,model,theme,img,id,note,photos]=c
  const card=node('article',''),media=node('div',''),pic=new Image(),box=node('aside',''),line=node('div','')
- media.className='cover';pic.loading='lazy';pic.decoding='async';pic.src=img;pic.alt=display(model,'-')
+ media.className='cover';pic.loading='lazy';pic.decoding='async';GalleryMedia.watch(pic,img);pic.alt=display(model,'-')
  const save=node('button','');save.innerHTML=heart;save.className='heart';save.setAttribute('aria-label','收藏 '+name+' 的车辆');save.setAttribute('aria-pressed',favs.has(id))
  save.onclick=e=>{e.stopPropagation();favorite(id)}
  const title=node('h2',display(model,'-')),open=node('button','↗')
@@ -447,22 +447,19 @@ let photoRequest=0
 function showPhoto(index){
  photoIndex=index
  const request=++photoRequest,src=selected[7][index]
- const hero=$('#heroPhoto'),badge=$('#expand span')
- hero.src=src||selected[4]
+ const hero=$('#heroPhoto'),badge=$('#expand span'),current=()=>request===photoRequest
+ GalleryMedia.release(hero,true)
  if(src){
-  badge.textContent='高清加载中…'
-  const large=new Image()
-  large.decoding='async'
-  large.onload=()=>{
-   if(request!==photoRequest||!d.open)return
-   hero.src=large.src
-   if(z.open)full.src=large.src
-   badge.textContent='⤢　查看大图 · '+large.naturalWidth+' × '+large.naturalHeight
-  }
-  large.onerror=()=>{if(request===photoRequest)badge.textContent='高清加载失败 · 查看预览图'}
-  large.src=highRes(src)
- }
- $('#heroPhoto').alt=display(selected[2])+' · '+(index+1)
+  badge.textContent='正在读取图片缓存…'
+  GalleryMedia.display(hero,src,{prefer:'full',progressive:true,valid:current,onQuality:kind=>{
+   if(!current())return
+   if(z.open)GalleryMedia.copy(full,hero)
+   hero.decode().then(()=>{
+    if(current())badge.textContent=kind==='full'?'＋ 查看原图 · '+hero.naturalWidth+' × '+hero.naturalHeight:'点击查看标准图，正在准备高清'
+   }).catch(()=>{})
+  },onError:shown=>{if(current())badge.textContent=shown?'高清加载失败 · 查看已缓存标准图':'照片暂不可用'}})
+ }else{hero.src=selected[4];badge.textContent='原册暂无图片'}
+ hero.alt=display(selected[2])+' · '+(index+1)
  $('#pages').replaceChildren()
  if(selected[7].length>1)selected[7].forEach((_,i)=>{
  const b=node('button','照片 '+(i+1));b.setAttribute('aria-pressed',index===i);b.onclick=()=>showPhoto(i);$('#pages').append(b)})
@@ -486,7 +483,7 @@ function detail(){
   row.append(node('small',label),link);$('#facts').append(row)
  }
  if(c[8])$('#facts').append(node('p','车友备注：“'+c[8]+'”。原册未指明对应车辆。'))
- $('#makePrint').disabled=$('#expand').disabled=!photos.length
+ $('#makePrint').disabled=false;$('#expand').disabled=!photos.length
  $('#position').textContent=(deck.indexOf(id)+1)+' / '+deck.length
  $('#prev').disabled=$('#next').disabled=deck.length<2
  $('#feedback').textContent='';$('#shareText').hidden=true
@@ -515,7 +512,8 @@ function scale(val){
  pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2;pan.scrollTop=(pan.scrollHeight-pan.clientHeight)/2
  $('#minus').disabled=level===1;$('#plus').disabled=level===4
 }
-$('#expand').onclick=()=>{full.src=$('#heroPhoto').src;full.alt=$('#heroPhoto').alt;z.showModal();scale(1)}
+$('#expand').onclick=()=>{GalleryMedia.copy(full,$('#heroPhoto'));full.alt=$('#heroPhoto').alt;z.showModal();scale(1)}
+z.onclose=()=>GalleryMedia.release(full,true)
 $('#exitZoom').onclick=()=>z.close()
 $('#plus').onclick=()=>scale(level+.5);$('#minus').onclick=()=>scale(level-.5)
 $('#scale').onclick=()=>scale(1)
@@ -532,6 +530,23 @@ d.onkeydown=e=>{if(e.target.tagName==='INPUT')return
  if(e.key==='ArrowLeft')move(-1)
  if(e.key==='ArrowRight')move(1)}
 
+const cacheDialog=$('#cacheDialog')
+async function refreshCacheUsage(){
+ const out=$('#cacheUsage')
+ out.textContent='正在统计…'
+ try{
+  const v=await GalleryMedia.usage()
+  out.textContent=v.persistent?('已缓存 '+v.keys+' 张，其中高清 '+v.high+' 张 · '+(v.bytes/1048576).toFixed(1)+' / '+Math.round(v.limit/1048576)+' MiB'):'当前浏览器不支持持久缓存，将使用浏览器普通缓存。'
+ }catch{out.textContent='当前缓存暂不可用，不影响正常浏览。'}
+}
+$('#cacheOpen').onclick=()=>{cacheDialog.showModal();refreshCacheUsage()}
+$('#cacheClose').onclick=()=>cacheDialog.close()
+$('#cacheClear').onclick=async()=>{
+ if(!confirm('确定清除图鉴图片缓存？收藏及车辆资料会保留。'))return
+ $('#cacheClear').disabled=true
+ try{await GalleryMedia.clear();await refreshCacheUsage()}finally{$('#cacheClear').disabled=false}
+}
+
 let frame
 function queueSearch(e){
  if(e.isComposing)return
@@ -544,8 +559,8 @@ $('form').onsubmit=e=>{
  cancelAnimationFrame(frame)
  render()
 }
-$('form').onreset=()=>{closePicker();clearIndependent();tag='';$('#topicSelect').value='';sortKey.value='number';direction='asc';only=false;rawArea=false;groupIndex=0;groupLabel='';province='';exact=a.value=t.value='';a.querySelector('span').textContent='全部地区';t.querySelector('span').textContent='全部主题';setTimeout(render)};d.onclose=()=>history.replaceState(null,'',location.href.split('#')[0]);onhashchange=detail;render();detail()
-</script><script src="fflate.js"></script><script src="jpeg-strips.js"></script><script src="long.js?v=2.1.0"></script><script src="poster.js?v=2.1.0"></script><button id="toTop" title="回到顶部" aria-label="回到顶部" hidden>
+$('form').onreset=()=>{closePicker();clearIndependent();tag='';$('#topicSelect').value='';sortKey.value='number';direction='asc';only=false;rawArea=false;groupIndex=0;groupLabel='';province='';exact=a.value=t.value='';a.querySelector('span').textContent='全部地区';t.querySelector('span').textContent='全部主题';setTimeout(render)};d.onclose=()=>{photoRequest++;GalleryMedia.release($('#heroPhoto'),true);history.replaceState(null,'',location.href.split('#')[0])};onhashchange=detail;render();detail()
+</script><script src="fflate.js"></script><script src="jpeg-strips.js"></script><script src="long.js?v=2.2.0"></script><script src="poster.js?v=2.2.0"></script><button id="toTop" title="回到顶部" aria-label="回到顶部" hidden>
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M6 14l6-6 6 6M12 8v13"/></svg>
 </button>
 <script>
@@ -561,4 +576,4 @@ topButton.onclick=()=>{
 addEventListener('scroll',updateTopButton,{passive:true})
 addEventListener('pageshow',updateTopButton)
 updateTopButton()
-</script><script src="qr.js"></script><script src="print.js?v=2.1.0"></script></html>
+</script><script src="qr.js"></script><script src="print.js?v=2.2.0"></script></html>

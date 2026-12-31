@@ -23,7 +23,7 @@ function longExport({download,source,back,clear}){
   halt();active=value;modal.classList.toggle('long',value)
   single.setAttribute('aria-pressed',value);pages.setAttribute('aria-pressed',!value)
   for(const sel of ['#longCols','#longOptions','#longControls','#longHelp'])$(sel).hidden=!value
-  for(const sel of ['.pager','#onePage','#pagedHelp'])$(sel).hidden=value
+  for(const sel of ['.pager','#onePage','#pagedHelp','#pageForceRow'])$(sel).hidden=value
   $('#columns').parentElement.hidden=value
   $('#allPages').hidden=true
  }
@@ -88,16 +88,12 @@ function longExport({download,source,back,clear}){
  async function load(cell,p,job){
   if(!cell.src)return null
   const local=source().files?.get(cell.src.split('/').pop())
-  const path=local?URL.createObjectURL(local):p.large?highRes(cell.src):cell.src
-  try{
-   for(let retry=0;retry<3;retry++){
-    if(job!==serialJob)throw Error('cancelled')
-    const img=new Image()
-    img.src=path
-    try{await img.decode();return img}catch{await new Promise(r=>setTimeout(r,300*(retry+1)))}
-   }
-   throw Error('编号 '+serial(cell.i)+' 的照片未能加载，请检查网络或图片目录后重试。')
-  }finally{if(local)URL.revokeObjectURL(path)}
+  for(let retry=0;retry<3;retry++){
+   if(job!==serialJob)throw Error('cancelled')
+   try{return local?await GalleryMedia.decodeFile(local):await GalleryMedia.decode(cell.src,{prefer:p.large?'full':'standard',forceFull:p.large})}
+   catch{await new Promise(r=>setTimeout(r,300*(retry+1)))}
+  }
+  throw Error('编号 '+serial(cell.i)+' 的照片未能加载，请检查图片目录及网络。')
  }
  function tile(ctx,p,cell,img,col){
   const {c,i,sub}=cell

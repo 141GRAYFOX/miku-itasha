@@ -1,7 +1,7 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script src="skin.js?v=2.1.0"></script><title>葱痛研 · 汇总统计</title>
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script src="skin.js?v=2.2.0"></script><title>葱痛研 · 汇总统计</title>
 <link rel=preload as=font href="manrope.woff2" type="font/woff2" crossorigin>
-<link rel=stylesheet href="layout.css?v=2.1.0">
-<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><a class="version" href="sync.html" title="同步管理 · 仅站长可执行" aria-label="v2.1.0 同步管理">v2.1.0</a></b><div class="tabs"><a href="index.html">痛车图鉴</a><a href="stats.html" aria-current="page">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a><button id=skin aria-label="切换显示模式"></button><span id=skinLabel role=status></span></nav><div><small><em></em>　ITASHA STATISTICS　/　HATSUNE MIKU</small><h1>汇总统计 <strong>STATS</strong></h1><span id=when></span>　 /　 点击图表查看对应车辆</div></header>
+<link rel=stylesheet href="layout.css?v=2.2.0">
+<header><nav><b><img src="img/0.webp" alt="葱痛研"><small>MIKU ITASHA ARCHIVE</small><a class="version" href="sync.html" title="同步管理 · 仅站长可执行" aria-label="v2.2.0 同步管理">v2.2.0</a></b><div class="tabs"><a href="index.html">痛车图鉴</a><a href="stats.html" aria-current="page">汇总统计</a></div><a class="source" href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ" target="_blank" rel="noopener">腾讯文档原册 ↗</a><button id=skin aria-label="切换显示模式"></button><span id=skinLabel role=status></span></nav><div><small><em></em>　ITASHA STATISTICS　/　HATSUNE MIKU</small><h1>汇总统计 <strong>STATS</strong></h1><span id=when></span>　 /　 点击图表查看对应车辆</div></header>
 <style>
 header>div{padding:26px 0}
 header>div:after{content:'02';font-size:210px}
@@ -41,8 +41,8 @@ footer a{color:#007567}
 @media(max-width:960px){.charts{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}.rank:last-child{grid-column:1/-1}}
 @media(max-width:650px){.charts{grid-template-columns:1fr}.metrics,.charts{gap:10px;margin:12px 0}header>div:after{font-size:145px}header>div{font-size:12px}h2{font-size:18px}.plot{gap:3px}}
 </style>
-<link rel=stylesheet href="edition.css?v=2.1.0"><script src="region.js?v=2.1.0"></script>
-<link rel=stylesheet href="studio.css?v=2.1.0"><main>
+<link rel=stylesheet href="edition.css?v=2.2.0"><script src="region.js?v=2.2.0"></script>
+<link rel=stylesheet href="studio.css?v=2.2.0"><main>
 <div class=groupControls><div role=group aria-label="统计方式"><button id=mergeRanks>归并统计</button><button id=rawRanks>原文统计</button></div><span id=modeNote></span></div>
 <div class=metrics></div>
 <div class=atlas>
@@ -66,7 +66,7 @@ footer a{color:#007567}
 <div class=years><h2>赛车未来 · 各版本收录量 <small>RACING MIKU</small></h2><div class=plot></div></div>
 <footer>按名录中的车型记录计数，同一车友的多辆车分别计入。归并统计合并已知别名、大小写和空格差异。不同年份、不同车型版本及复合主题分别统计。归并排行按活动城市分别计入，多地车辆会出现在多个地区，地区排行的百分比之和可能超过 100%。未标注的车型和主题不参与排行，排行百分比以全部车辆记录为分母。赛车未来年份图只计单一年份主题，年份不代表收录时间。<br><a href="https://docs.qq.com/doc/DUGdxT0lEaUtpZXhQ">查看腾讯文档原册 ↗</a></footer>
 </main>
-<script src="data.js?v=2.1.0"></script><script src="groups.js?v=2.1.0"></script><script src="topics.js?v=2.1.0"></script>
+<script src="data.js?v=2.2.0"></script><script src="groups.js?v=2.2.0"></script><script src="topics.js?v=2.2.0"></script>
 <script>
 const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n}
 function renderRanks(merged){
@@ -134,4 +134,4 @@ function setRankMode(merged){
 document.querySelector('#mergeRanks').onclick=()=>setRankMode(true)
 document.querySelector('#rawRanks').onclick=()=>setRankMode(false)
 renderRanks(new URLSearchParams(location.search).get('raw')!=='1')
-</script><script src=boundaries.js></script><script src="distribution.js?v=2.1.0"></script><script src="series.js?v=2.1.0"></script></html>
+</script><script src=boundaries.js></script><script src="distribution.js?v=2.2.0"></script><script src="series.js?v=2.2.0"></script></html>

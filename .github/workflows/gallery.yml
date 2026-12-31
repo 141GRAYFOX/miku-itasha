@@ -30,11 +30,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
-        if: github.event_name != 'push'
         with:
           python-version: '3.12'
       - name: Read public directory
-        if: github.event_name != 'push'
         run: |
           pip install playwright pillow
           python -m playwright install --with-deps chromium
@@ -42,6 +40,10 @@ jobs:
           python sync.py
       - name: Verify paired photos and site size
         run: python3 verify_media.py
+      - name: Build public media manifest
+        run: python build_media_manifest.py
+      - name: Refuse stale or incomplete live catalog
+        run: python verify_no_regression.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs

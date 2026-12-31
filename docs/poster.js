@@ -11,15 +11,12 @@ function download(file,name){
  document.body.append(link);link.click();link.remove()
  setTimeout(()=>URL.revokeObjectURL(link.href),60000)
 }
+const pageForce=$('#pageForce')
 async function imageFor(c){
  if(!c[7].length)return null
  const local=files?.get(c[4].split('/').pop())
- const img=new Image(),url=local?URL.createObjectURL(local):highRes(c[4])
- try{
-  img.src=url;await img.decode()
-  return img
- }catch{throw Error('照片加载失败，请检查网络或图片目录后重试。')}
- finally{if(local)URL.revokeObjectURL(url)}
+ try{return local?await GalleryMedia.decodeFile(local):await GalleryMedia.decode(c[4],{prefer:'full',forceFull:pageForce.checked})}
+ catch{throw Error('照片加载失败，请检查网络或图片目录后重试。')}
 }
 async function paint(pageIndex,job){
  const part=records.slice(pageIndex*size(),(pageIndex+1)*size())
@@ -87,7 +84,7 @@ function release(){
  proof.removeAttribute('src');proof.hidden=true;blob=null
 }
 function controls(busy){
- for(const el of [cols,fit,info])el.disabled=busy
+ for(const el of [cols,fit,info,pageForce])el.disabled=busy
  prev.disabled=busy||page===0;next.disabled=busy||page===total-1
  one.disabled=busy||!blob;all.disabled=busy||!blob;all.hidden=total<=1
 }
@@ -131,7 +128,7 @@ $('#exportGrid').onclick=()=>{
 }
 $('#quitPoster').onclick=()=>modal.close()
 modal.onclose=()=>{continuous.reset();token++;release();controls(false);status.replaceChildren()}
-cols.onchange=()=>{page=0;preview()};fit.onchange=info.onchange=preview
+cols.onchange=()=>{page=0;preview()};fit.onchange=info.onchange=pageForce.onchange=preview
 prev.onclick=()=>{page--;preview()};next.onclick=()=>{page++;preview()}
 one.onclick=()=>download(blob,pad(page+1)+'.jpg')
 all.onclick=async()=>{
